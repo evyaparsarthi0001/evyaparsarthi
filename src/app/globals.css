@@ -172,23 +172,3 @@ main section.bg-paper {
     border-radius: 48px;
   }
 }
-
-/* ---------- Dark theme (Contact page trial) ---------- */
-.dark-page {
-  --color-muted: #a9b6d3;
-  --color-line: #2a3657;
-  --color-paper: #121b33;
-  --color-ink: #e6ecfa;
-  --color-brand-soft: #1c2b52;
-  background: #0a1020;
-  color: #e6ecfa;
-  padding-bottom: 8px;
-}
-.dark-page :is(h1, h2, h3, h4, .text-navy) { color: #f2f5ff; }
-.dark-page :is(.text-brand, .eyebrow) { color: #9cc0ff; }
-.dark-page :is(section > div[class*="bg-gradient-to"], a[class*="to-white"]) { background-image: linear-gradient(145deg, #131d38, #0f1730); border-color: #2a3657; }
-.dark-page :is(.bg-white, .card) { background-color: #151f3b; border-color: #2a3657; }
-.dark-page :is(input, select, textarea) { background-color: #0f1730; border-color: #33436b; color: #f2f5ff; }
-.dark-page :is(input, textarea)::placeholder { color: #7f8db0; }
-.dark-page .btn-outline { background: transparent; color: #cfe0ff; border-color: #5b76b8; box-shadow: 0 4px 0 #24345e; }
-.dark-page img[src*="/logos/"] { background: #fff; border-radius: 6px; padding: 2px 6px; box-sizing: content-box; }
