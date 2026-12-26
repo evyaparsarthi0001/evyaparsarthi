@@ -26,7 +26,7 @@ export default function ContactPage() {
     { icon: TrendingUp, label: "Grow with us", value: "See how we grow your business", href: "#grow", tone: "bg-violet-600", wash: "from-violet-50 border-violet-200" },
   ];
   return (
-    <>
+    <div className="dark-page">
       <section className="px-3 pt-6 sm:px-6">
         <div className="relative mx-auto max-w-7xl overflow-clip rounded-[32px] border border-orange-100 bg-gradient-to-br from-orange-50 via-white to-blue-100/70 py-14 sm:rounded-[48px] sm:py-16">
           <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-orange-200/50 blur-3xl" />
@@ -106,6 +106,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
