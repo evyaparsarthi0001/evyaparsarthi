@@ -6,7 +6,7 @@ Last reviewed after the contact details, founders, refund policy and learning hu
 ## 1. Business details
 
 - [x] WhatsApp and phone: +91 89869 43353
-- [x] Email: evyaparsarthi@gmail.com (temporary, see section 6)
+- [x] Email: contact@evyaparsarthi.com (Hostinger mailbox)
 - [x] Hours, address and business name (EVYAPAR SARTHI)
 - [x] Instagram and Facebook links
 - [x] Founders: Shane Waris and Mohit Raj only (About page, nothing on the home page)
@@ -62,7 +62,7 @@ npm run start
 - [ ] In Vercel: **Project → Settings → Domains → Add**
 - [ ] Add the DNS records Vercel shows at your registrar, then wait for the padlock (HTTPS)
 - [ ] Set `site.url` to match exactly (with or without `www`) and redeploy
-- [ ] Set up a domain email (for example `hello@yourdomain`) and update it on the site
+- [x] Domain email: contact@evyaparsarthi.com (Hostinger)
 
 ## 7. Get found on Google
 
