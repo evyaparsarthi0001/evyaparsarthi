@@ -3,7 +3,7 @@
 import { writeFileSync } from "node:fs";
 import { site, waLink, coreServices, pricing, registrationServices } from "../src/lib/site.ts";
 
-const WEB = "https://evyaparsarthi.com";
+const WEB = "https://evyaparsarthi.in";
 const web = WEB.replace("https://", "");
 const inr = (n) => "₹" + n.toLocaleString("en-IN");
 let T;

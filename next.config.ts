@@ -5,10 +5,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
-  // evyaparsarthi.in forwards to the main .com address
+  // evyaparsarthi.com forwards to the main .in address
   async redirects() {
     return [
-      { source: "/:path*", has: [{ type: "host", value: "evyaparsarthi.in" }], destination: "https://evyaparsarthi.com/:path*", permanent: true },
+      { source: "/:path*", has: [{ type: "host", value: "evyaparsarthi.com" }], destination: "https://evyaparsarthi.in/:path*", permanent: true },
     ];
   },
   turbopack: {

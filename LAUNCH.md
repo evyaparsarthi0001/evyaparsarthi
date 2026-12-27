@@ -13,7 +13,7 @@ Last reviewed after the contact details, founders, refund policy and learning hu
 - [x] No claims about registration, GST number, awards or "partner" status
 - [x] Reviews hidden until you have real ones
 - [x] Refund policy: option B on the terms page
-- [x] **Domain:** `evyaparsarthi.com` (main) and `evyaparsarthi.in` (forwards to it), bought at Hostinger, hosted on Vercel.
+- [x] **Domain:** `evyaparsarthi.in` (main) and `evyaparsarthi.com` (forwards to it), bought at Hostinger, hosted on Vercel.
 - [ ] **Domain email:** replace the Gmail address in `site.email` and in `src/app/layout.tsx` (`orgJsonLd`).
 - [ ] **YouTube** link in `site.social.youtube`, when you have a channel (the button stays hidden until then).
 - [ ] **Real stats:** when you have real numbers (sellers served, listings created), replace the 4 items in `stats` in `src/lib/site.ts`.

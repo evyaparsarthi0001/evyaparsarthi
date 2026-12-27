@@ -6,7 +6,7 @@
 export const site = {
   name: "E Vyapar Sarthi",
   tagline: "आपके ऑनलाइन व्यापार का सारथी",
-  url: "https://evyaparsarthi.com", // main domain; evyaparsarthi.in forwards here (next.config.ts)
+  url: "https://evyaparsarthi.in", // main domain; evyaparsarthi.com forwards here (next.config.ts)
   // WhatsApp: country code + number, digits only
   whatsapp: "918986943353",
   phoneDisplay: "+91 89869 43353",
