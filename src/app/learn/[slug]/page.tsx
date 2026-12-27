@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/learn/[slug]">): 
   const { slug } = await params;
   const t = trackBySlug(slug);
   if (!t) return {};
-  return { title: `${t.title} (Free course)`, description: t.intro };
+  return { title: `${t.title} (Free)`, description: t.intro };
 }
 
 export default async function TrackPage({ params }: PageProps<"/learn/[slug]">) {

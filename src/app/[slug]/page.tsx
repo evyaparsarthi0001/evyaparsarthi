@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
   const c = resolve(slug);
   if (!c) return {};
   return {
-    title: `Ecommerce Account Management Services in ${c.name}`,
+    title: `Ecommerce Account Management in ${c.name}`,
     description: `Amazon, Flipkart, Myntra and Meesho account management for sellers in ${c.name}, ${c.state}: listings, ads, operations, GST and registrations. Free audit.`,
     alternates: { canonical: cityPath(c.slug) },
   };

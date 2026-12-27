@@ -6,6 +6,7 @@ export type Block = { h: string; p?: string[]; ul?: string[] };
 export type Post = {
   slug: string;
   title: string;
+  seoTitle?: string; // shorter title for search results, when the heading is long
   excerpt: string;
   category: "Amazon" | "Flipkart" | "Myntra" | "Meesho" | "GST and registration" | "Ads and growth";
   date: string; // YYYY-MM-DD
@@ -15,6 +16,7 @@ export type Post = {
 export const posts: Post[] = [
   {
     slug: "how-to-sell-on-amazon-india-step-by-step",
+    seoTitle: "How to sell on Amazon India, step by step",
     title: "How to sell on Amazon India: a step-by-step guide for new sellers",
     excerpt: "From documents and registration to your first listing and first order, here is the path new Amazon sellers follow.",
     category: "Amazon",
@@ -29,6 +31,7 @@ export const posts: Post[] = [
   },
   {
     slug: "flipkart-seller-registration-documents-and-steps",
+    seoTitle: "Flipkart registration: documents and steps",
     title: "Flipkart seller registration: documents and steps",
     excerpt: "What you need to register as a Flipkart seller, and how to avoid the mistakes that cause delays.",
     category: "Flipkart",
@@ -42,6 +45,7 @@ export const posts: Post[] = [
   },
   {
     slug: "how-to-reduce-returns-on-myntra",
+    seoTitle: "How to reduce returns on Myntra",
     title: "How to reduce returns on Myntra: a practical guide for fashion sellers",
     excerpt: "Returns are the biggest margin leak in fashion. Here are the fixes that help most.",
     category: "Myntra",
@@ -55,6 +59,7 @@ export const posts: Post[] = [
   },
   {
     slug: "meesho-pricing-and-rto-reduction-guide",
+    seoTitle: "Meesho pricing and RTO: protect your profit",
     title: "Meesho pricing and RTO: how to protect your profit",
     excerpt: "Meesho shoppers are price-aware. Learn to price for profit and cut return-to-origin losses.",
     category: "Meesho",
@@ -68,6 +73,7 @@ export const posts: Post[] = [
   },
   {
     slug: "do-online-sellers-need-gst",
+    seoTitle: "Do online sellers need GST?",
     title: "Do online sellers need GST? What to know before you start",
     excerpt: "A plain-language look at GST for marketplace sellers, and when to talk to a tax professional.",
     category: "GST and registration",
@@ -81,6 +87,7 @@ export const posts: Post[] = [
   },
   {
     slug: "amazon-ppc-basics-for-new-sellers",
+    seoTitle: "Amazon PPC basics for new sellers",
     title: "Amazon PPC basics: how to start ads without wasting money",
     excerpt: "ACoS, keywords and budgets explained simply, so your first ad campaigns don't burn cash.",
     category: "Ads and growth",
@@ -94,6 +101,7 @@ export const posts: Post[] = [
   },
   {
     slug: "amazon-seller-account-suspended-what-to-do-first",
+    seoTitle: "Amazon account suspended? What to do first",
     title: "Amazon seller account suspended? What to do first",
     excerpt: "Stay calm, read the notice, find the root cause and prepare a clear plan of action.",
     category: "Amazon",

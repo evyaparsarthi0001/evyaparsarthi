@@ -4,6 +4,7 @@ import { PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Client Reviews",
+  description: "Reviews from sellers who work with E Vyapar Sarthi.",
   robots: { index: false },
 };
 

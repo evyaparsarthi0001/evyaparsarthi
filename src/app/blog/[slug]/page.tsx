@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const { slug } = await params;
   const p = postBySlug(slug);
   if (!p) return {};
-  return { title: p.title, description: p.excerpt, alternates: { canonical: `/blog/${p.slug}` } };
+  return { title: p.seoTitle ?? p.title, description: p.excerpt, alternates: { canonical: `/blog/${p.slug}` } };
 }
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {

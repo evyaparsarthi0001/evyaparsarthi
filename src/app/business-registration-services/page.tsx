@@ -7,7 +7,7 @@ import { waLink } from "@/lib/site";
 import { Year } from "@/components/Year";
 
 export const metadata: Metadata = {
-  title: "GST, Company Registration and Tax Filing from ₹500",
+  title: "GST & Company Registration from ₹500",
   description: "GST registration ₹1,000, GST returns ₹500, ITR ₹500, MSME ₹500, FSSAI ₹550, trademark ₹7,500, Pvt Ltd ₹9,500 + govt. fees and more. Fixed fees, 100% online.",
 };
 

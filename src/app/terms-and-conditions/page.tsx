@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/ui";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Terms and Conditions" };
+export const metadata: Metadata = {
+  title: "Terms and Conditions",
+  description: "The terms for working with E Vyapar Sarthi. Please read them before we start work on your account.",
+};
 
 export default function TermsPage() {
   return (

@@ -27,7 +27,7 @@ const devanagari = Noto_Sans_Devanagari({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Amazon, Flipkart, Myntra and Meesho Account Management | E Vyapar Sarthi",
+    default: "E Vyapar Sarthi | Amazon, Flipkart, Myntra, Meesho Experts",
     template: "%s | E Vyapar Sarthi",
   },
   description:
@@ -45,6 +45,7 @@ const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: site.name,
+  alternateName: ["Evyapar Sarthi", "EVyapar Sarthi", "evyaparsarthi"],
   url: site.url,
   logo: `${site.url}/brand/logo-mark.png`,
   description: "Account management for Amazon, Flipkart, Myntra and Meesho sellers, plus GST, registrations and tax filing.",

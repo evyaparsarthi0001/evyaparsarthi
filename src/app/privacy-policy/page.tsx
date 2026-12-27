@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/ui";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "How E Vyapar Sarthi collects, uses and protects the information you share with us.",
+};
 
 export default function PrivacyPage() {
   return (
