@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { MarketLogo } from "@/components/MarketLogo";
 import Link from "next/link";
-import { ArrowRight, BarChart3, CheckCircle2, Compass, Handshake, Search, Target, UserCheck, Users } from "lucide-react";
+import { ArrowRight, BarChart3, CheckCircle2, Compass, Handshake, Search, Target, UserCheck, Users, Download } from "lucide-react";
 import { faqs, marketplaces, site, waLink } from "@/lib/site";
 import { posts } from "@/lib/blog";
 import { PostCard } from "@/components/BlogList";
@@ -65,6 +65,13 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact-us" className="btn btn-brand px-7 py-4 text-base">Get free account audit</Link>
               <Link href="/services" className="btn btn-outline px-7 py-4 text-base">Explore services <ArrowRight className="h-4 w-4" /></Link>
+              <details className="relative">
+                <summary className="btn btn-accent cursor-pointer list-none px-7 py-4 text-base [&::-webkit-details-marker]:hidden"><Download className="h-4 w-4" />Download brochure</summary>
+                <div className="absolute left-0 top-full z-20 mt-3 w-56 rounded-2xl bg-white p-2 shadow-[0_18px_40px_-16px_rgba(10,38,71,0.45)]">
+                  <a href="/brochure/E-Vyapar-Sarthi-Brochure.pdf" download className="block rounded-xl px-4 py-3 text-sm font-bold text-brand hover:bg-brand-soft">English (PDF)</a>
+                  <a href="/brochure/E-Vyapar-Sarthi-Brochure-Hindi.pdf" download className="block rounded-xl px-4 py-3 font-hindi text-sm font-bold text-brand hover:bg-brand-soft">हिंदी (PDF)</a>
+                </div>
+              </details>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold text-muted">
               {["Free audit", "Dedicated account manager", "Hindi and English support"].map((t) => (
