@@ -6,7 +6,7 @@
 export const site = {
   name: "E Vyapar Sarthi",
   tagline: "आपके ऑनलाइन व्यापार का सारथी",
-  url: "https://evyaparsarthi.vercel.app", // change this when you buy your own domain
+  url: "https://evyaparsarthi.com", // main domain; evyaparsarthi.in forwards here (next.config.ts)
   // WhatsApp: country code + number, digits only
   whatsapp: "918986943353",
   phoneDisplay: "+91 89869 43353",
