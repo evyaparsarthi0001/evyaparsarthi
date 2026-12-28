@@ -2,19 +2,17 @@
    The amount is set on the Razorpay page: if a price changes in site.ts,
    change it on that page too. */
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const shop = (market: string) => (market === "Meesho" ? "meesho" : "main");
 
 export const serviceId = (name: string) => slug(name);
-export const growthId = (market: string, months: number) => `${shop(market)}-growth-${months}`;
-export const storeId = (market: string) => `${shop(market)}-store`;
+export const growthId = (market: string, months: number) => `${slug(market)}-growth-${months}`;
+export const storeId = (market: string) => `${slug(market)}-store`;
 
 export const rupees = (n: number) => "₹" + n.toLocaleString("en-IN");
 
 const pages: Record<string, string> = {
-  "main-growth-1": "vcaB50S",
-  "main-growth-2": "BpTfezcb",
-  "main-growth-3": "fKpDLLIY",
-  "main-store": "zWbZ8WZ1",
+  "amazon-growth-1": "vcaB50S", "amazon-growth-2": "BpTfezcb", "amazon-growth-3": "fKpDLLIY", "amazon-store": "zWbZ8WZ1",
+  "flipkart-growth-1": "crK80D8", "flipkart-growth-2": "4gmNmihN", "flipkart-growth-3": "fOYTFLWC", "flipkart-store": "d8BqSbJM",
+  "myntra-growth-1": "gRsLIYYS", "myntra-growth-2": "qSxw9A8C", "myntra-growth-3": "LVVoKtz", "myntra-store": "CkmWnutv",
   "meesho-growth-1": "XmeKKUzI",
   "meesho-growth-2": "qQ6OT98M",
   "meesho-growth-3": "cSiX3x6",
