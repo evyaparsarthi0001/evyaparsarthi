@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Gift, IndianRupee, Store, TrendingUp } from "lucide-react";
-import { pricing, waLink } from "@/lib/site";
+import { Check, CreditCard, Gift, IndianRupee, Store, TrendingUp } from "lucide-react";
+import { payUrl, pricing, waLink } from "@/lib/site";
 import { Reveal } from "./interactive";
 import { MarketLogo } from "./MarketLogo";
 
@@ -130,7 +130,11 @@ export function PricingPlans({ market: initial = "Amazon" }: { market?: Market }
           </article>
         </Reveal>
       </div>
-      <p className="mt-8 text-center text-sm text-muted">Marketplace fees and ad spend are paid by the seller. Need something bigger? Ask us for a custom plan.</p>
+      <div className="mt-8 text-center">
+        <a href={payUrl} target="_blank" rel="noopener" className="btn btn-accent px-8 py-3.5 text-base"><CreditCard className="h-5 w-5" /> Pay online</a>
+        <p className="mt-2 text-sm text-muted">Secure payment by Razorpay. Choose your plan on the next page.</p>
+      </div>
+      <p className="mt-4 text-center text-sm text-muted">Marketplace fees and ad spend are paid by the seller. Need something bigger? Ask us for a custom plan.</p>
     </>
   );
 }

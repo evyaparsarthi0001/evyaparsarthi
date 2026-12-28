@@ -237,6 +237,9 @@ export const registrationServices: RegService[] = [
 ];
 
 /* Pricing, agreed with the owner. Edit the numbers here. */
+/* Razorpay payment page with every plan. Created in the Razorpay dashboard. */
+export const payUrl = "https://rzp.io/rzp/KPy6LWJ";
+
 export const pricing = {
   free: {
     title: "Included free",
