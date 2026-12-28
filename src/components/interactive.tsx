@@ -1,6 +1,8 @@
 "use client";
 
 import { MarketLogo } from "@/components/MarketLogo";
+import { serviceId } from "@/lib/payments";
+import { PayButton } from "./PayButton";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -306,7 +308,8 @@ export function RegistrationGrid({ items = registrationServices }: { items?: Reg
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{s.text}</p>
               <p className="mt-4"><span className="sr-only">Our fee </span><span className="text-3xl font-extrabold text-navy">{amount}</span>{extra && <span className="ml-1 text-sm font-bold text-muted">{extra}</span>}</p>
               {s.time && <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-muted"><Clock aria-hidden className="h-4 w-4" />{s.time}</p>}
-              <a href={waLink(`Hi, I want ${s.name} (${s.price}). Please share the document list.`)} target="_blank" rel="noopener" className={`btn mt-5 w-full text-sm text-white ${st.btn}`}>Enquire now</a>
+              <PayButton item={serviceId(s.name)} amount={Number(amount.replace(/[^0-9]/g, ""))} className={`btn mt-5 w-full text-sm text-white ${st.btn}`} />
+              <a href={waLink(`Hi, I want ${s.name} (${s.price}). Please share the document list.`)} target="_blank" rel="noopener" className={`mt-3 text-sm font-bold underline underline-offset-4 ${st.ink}`}>Enquire first</a>
             </motion.article>
             );
           })}

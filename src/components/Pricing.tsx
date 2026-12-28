@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Check, CreditCard, Gift, IndianRupee, Store, TrendingUp } from "lucide-react";
-import { payUrl, pricing, waLink } from "@/lib/site";
+import { Check, Gift, IndianRupee, Store, TrendingUp } from "lucide-react";
+import { pricing, waLink } from "@/lib/site";
+import { growthId, storeId } from "@/lib/payments";
+import { PayButton } from "./PayButton";
 import { Reveal } from "./interactive";
 import { MarketLogo } from "./MarketLogo";
 
@@ -100,7 +102,8 @@ export function PricingPlans({ market: initial = "Amazon" }: { market?: Market }
                 <li key={t} className="flex items-start gap-2.5 text-[15px]"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-accent text-navy"><Check className="h-3.5 w-3.5" strokeWidth={3} /></span>{t}</li>
               ))}
             </ul>
-            <a href={waLink(`Hi, I'm interested in the ${market} Growth package for ${opt.months} ${opt.months === 1 ? "month" : "months"} (${inr(opt.total)}).`)} target="_blank" rel="noopener" className="btn btn-accent relative mt-8 w-full py-3.5 text-base">Get started</a>
+            <PayButton item={growthId(market, opt.months)} amount={opt.total} className="btn btn-accent relative mt-8 w-full py-3.5 text-base" />
+            <a href={waLink(`Hi, I'm interested in the ${market} Growth package for ${opt.months} ${opt.months === 1 ? "month" : "months"} (${inr(opt.total)}).`)} target="_blank" rel="noopener" className="relative mt-3 block text-center text-sm font-bold text-blue-100 underline underline-offset-4">Ask a question first</a>
           </article>
         </Reveal>
 
@@ -126,15 +129,12 @@ export function PricingPlans({ market: initial = "Amazon" }: { market?: Market }
                 <li key={t} className="flex items-start gap-2.5 text-[15px]"><span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white ${store[market].ink}`}><Check className="h-3.5 w-3.5" strokeWidth={3} /></span>{t.replace("A+ content", store[market].content)}</li>
               ))}
             </ul>
-            <a href={waLink(`Hi, I want the ${store[market].title} (up to 200 SKUs, Rs ${storePrice.toLocaleString("en-IN")}).`)} target="_blank" rel="noopener" className={`btn mt-8 w-full bg-white py-3.5 text-base ${store[market].ink}`}>Get a Brand Store</a>
+            <PayButton item={storeId(market)} amount={storePrice} className={`btn mt-8 w-full bg-white py-3.5 text-base ${store[market].ink}`} />
+            <a href={waLink(`Hi, I want the ${store[market].title} (up to 200 SKUs, Rs ${storePrice.toLocaleString("en-IN")}).`)} target="_blank" rel="noopener" className="mt-3 block text-center text-sm font-bold text-white underline underline-offset-4">Ask a question first</a>
           </article>
         </Reveal>
       </div>
-      <div className="mt-8 text-center">
-        <a href={payUrl} target="_blank" rel="noopener" className="btn btn-accent px-8 py-3.5 text-base"><CreditCard className="h-5 w-5" /> Pay online</a>
-        <p className="mt-2 text-sm text-muted">Secure payment by Razorpay. Choose your plan on the next page.</p>
-      </div>
-      <p className="mt-4 text-center text-sm text-muted">Marketplace fees and ad spend are paid by the seller. Need something bigger? Ask us for a custom plan.</p>
+      <p className="mt-8 text-center text-sm text-muted">Marketplace fees and ad spend are paid by the seller. Need something bigger? Ask us for a custom plan.</p>
     </>
   );
 }
