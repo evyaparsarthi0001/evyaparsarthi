@@ -5,10 +5,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
-  // evyaparsarthi.com forwards to the main .in address
+  // The other addresses forward to the main .in address, so Google sees one site
   async redirects() {
     return [
       { source: "/:path*", has: [{ type: "host", value: "evyaparsarthi.com" }], destination: "https://evyaparsarthi.in/:path*", permanent: true },
+      { source: "/:path*", has: [{ type: "host", value: "evyaparsarthi.vercel.app" }], destination: "https://evyaparsarthi.in/:path*", permanent: true },
     ];
   },
   turbopack: {
