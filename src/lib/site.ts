@@ -302,7 +302,7 @@ export const faqs = [
   },
   {
     q: "How much does account management cost?",
-    a: "Account setup, listing up to 30 SKUs, basic support and a basic account manager for up to 1 month are free. The Growth package adds ad optimisation and a monthly report: ₹2,999 for 1 month, ₹5,499 for 2 months or ₹7,499 for 3 months. An Amazon Brand Store with A+ content for up to 200 SKUs is ₹5,000, one time. Meesho is lower: ₹1,999, ₹3,699 or ₹4,999 for the Growth package, and ₹2,999 for the brand store.",
+    a: "Account setup, listing up to 30 SKUs, basic support and a basic account manager for up to 1 month are free. The Growth package adds ad optimisation and a monthly report: ₹4,999 for 1 month, ₹9,499 for 2 months or ₹13,499 for 3 months. An Amazon Brand Store with A+ content for up to 200 SKUs is ₹10,000, one time. Meesho is lower for the Growth package: ₹3,499, ₹6,499 or ₹9,499. Without a brand store, 100 listings are ₹3,000, or ₹5,000 with one video per product.",
   },
   {
     q: "Which marketplaces do you manage?",
