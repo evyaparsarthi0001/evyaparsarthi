@@ -7,8 +7,9 @@ import { payLink, rupees } from "@/lib/payments";
 
 /* Opens the Razorpay page for exactly this item. With no page, it opens WhatsApp.
    "Share payment link" sends the same page to someone else to pay. */
-export function PayButton({ item, amount, className }: { item: string; amount: number; className: string }) {
-  const link = payLink(item);
+export function PayButton({ item, amount, className, code }: { item: string; amount: number; className: string; code?: string }) {
+  /* A discounted amount must never open the full price page. */
+  const link = code ? undefined : payLink(item);
   const [copied, setCopied] = useState(false);
 
   async function share(url: string) {
@@ -28,8 +29,8 @@ export function PayButton({ item, amount, className }: { item: string; amount: n
 
   return (
     <>
-      <a href={link ?? waLink(`Hi, I want to pay ${rupees(amount)}.`)} target="_blank" rel="noopener" className={className}>
-        <CreditCard className="h-4 w-4" /> {link ? `Pay ${rupees(amount)}` : "Message us to pay"}
+      <a href={link ?? waLink(`Hi, I want to pay ${rupees(amount)} for ${item.replace(/-/g, " ")}${code ? ` with code ${code}` : ""}.`)} target="_blank" rel="noopener" className={className}>
+        <CreditCard className="h-4 w-4" /> {link ? `Pay ${rupees(amount)}` : `Pay ${rupees(amount)} on WhatsApp`}
       </a>
       {link && (
         <button type="button" onClick={() => share(link)} className="relative mx-auto mt-3 flex cursor-pointer items-center gap-1.5 text-sm font-semibold underline underline-offset-4 opacity-80 hover:opacity-100">

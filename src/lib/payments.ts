@@ -7,16 +7,35 @@ export const serviceId = (name: string) => slug(name);
 export const growthId = (market: string, months: number) => `${slug(market)}-growth-${months}`;
 export const storeId = (market: string) => `${slug(market)}-store`;
 
+export const listingId = (market: string, tier: string) => `${slug(market)}-listing-${tier}`;
+
 export const rupees = (n: number) => "₹" + n.toLocaleString("en-IN");
 
 const pages: Record<string, string> = {
-  "amazon-growth-1": "vcaB50S", "amazon-growth-2": "BpTfezcb", "amazon-growth-3": "fKpDLLIY", "amazon-store": "zWbZ8WZ1",
-  "flipkart-growth-1": "crK80D8", "flipkart-growth-2": "4gmNmihN", "flipkart-growth-3": "fOYTFLWC", "flipkart-store": "d8BqSbJM",
-  "myntra-growth-1": "gRsLIYYS", "myntra-growth-2": "qSxw9A8C", "myntra-growth-3": "LVVoKtz", "myntra-store": "CkmWnutv",
-  "meesho-growth-1": "XmeKKUzI",
-  "meesho-growth-2": "qQ6OT98M",
-  "meesho-growth-3": "cSiX3x6",
-  "meesho-store": "ZKQ0i8j",
+  "amazon-growth-1": "nz6Pe9z",
+  "amazon-growth-2": "rCby94t",
+  "amazon-growth-3": "7OvsNu3",
+  "amazon-store": "PrfOyaCK",
+  "amazon-listing-images": "Kg5I0ZQ",
+  "amazon-listing-video": "0MLW6noX",
+  "flipkart-growth-1": "BZiYg0v",
+  "flipkart-growth-2": "aOcMFoNi",
+  "flipkart-growth-3": "NGXguKY3",
+  "flipkart-store": "eJhK5QpI",
+  "flipkart-listing-images": "kFc47PX",
+  "flipkart-listing-video": "bdAOGsh",
+  "myntra-growth-1": "usz4Uwqo",
+  "myntra-growth-2": "XvUMBJrT",
+  "myntra-growth-3": "94ZtOj3",
+  "myntra-store": "w023FsG",
+  "myntra-listing-images": "4lq9TRS",
+  "myntra-listing-video": "bb4SnCr",
+  "meesho-growth-1": "CQc0Goi",
+  "meesho-growth-2": "pIopSoob",
+  "meesho-growth-3": "R8bD6Ur",
+  "meesho-store": "ePsaQhl",
+  "meesho-listing-images": "E2GhilCe",
+  "meesho-listing-video": "x9go6R8",
   "gst-registration": "t6W4mzgB",
   "gst-return-filing": "9GrzaE4",
   "income-tax-return-itr": "1Gp8naJ",

@@ -258,23 +258,33 @@ export const pricing = {
       "Listing and account support",
     ],
     options: [
-      { months: 1, total: 2999 },
-      { months: 2, total: 5499 },
-      { months: 3, total: 7499 },
+      { months: 1, total: 4999 },
+      { months: 2, total: 9499 },
+      { months: 3, total: 13499 },
     ],
   },
   /* Meesho is priced lower than the other marketplaces. */
   meesho: {
     options: [
-      { months: 1, total: 1999 },
-      { months: 2, total: 3699 },
-      { months: 3, total: 4999 },
+      { months: 1, total: 3499 },
+      { months: 2, total: 6499 },
+      { months: 3, total: 9499 },
     ],
-    brandStorePrice: 2999,
+    brandStorePrice: 10000,
+  },
+  /* For sellers who have no trademark or do not want a brand store. */
+  listing: {
+    title: "Listing package (100 listings)",
+    note: "No trademark or brand store needed.",
+    items: ["100 product listings", "A+ quality product images", "High-quality, detailed descriptions"],
+    tiers: [
+      { id: "images", name: "100 listings", total: 3000, extra: "" },
+      { id: "video", name: "100 listings with video", total: 5000, extra: "One video for each product" },
+    ],
   },
   brandStore: {
     title: "Amazon Brand Store and A+ content",
-    price: 5000,
+    price: 10000,
     note: "One-time price for up to 200 SKUs, for Amazon sellers with a registered brand.",
     items: [
       "Brand store design and set-up",
