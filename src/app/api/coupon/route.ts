@@ -3,10 +3,10 @@ import { scryptSync } from "node:crypto";
 /* Discount codes. The repository is public, so only a scrambled form of each code
    is kept here. To switch a code off, delete its line. */
 const codes: Record<string, number> = {
-  "baa20b684696035df26b628601d93fa8ba7a3ebfbf6ae5b82f69373cbae3fc27": 10,
-  "668588901af673e2eac8364f227927ce935820c37bc5472f6edf7db365b0f9c9": 15,
-  "a579f5a5de70d4dd25657bd8c0181722a76bf7158b0b36b3876339daef77cdcb": 20,
-  "5d693e2f09445ec829de14747feab8c44bb817334e2af1abf1f0641396502283": 25,
+  "e5972f105eb0031ddfd6aebe04b002330ed1077053b34eb5956175514ddce567": 10,
+  "e79790d96d58e76c493b738b030873b16eafa54460fbbec0fa7dc88d6ac0823b": 15,
+  "0859c3a7f6e3b10c62e6842575da4ac7e98ddcec9df8b909148019b2ae248a42": 20,
+  "13d4908de5b2d654028e912f61070b17e3b0509a4eefc29f45cd395e3484a648": 25,
 };
 
 export async function POST(request: Request) {
