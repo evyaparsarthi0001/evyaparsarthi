@@ -7,6 +7,7 @@ const codes: Record<string, number> = {
   "e79790d96d58e76c493b738b030873b16eafa54460fbbec0fa7dc88d6ac0823b": 15,
   "0859c3a7f6e3b10c62e6842575da4ac7e98ddcec9df8b909148019b2ae248a42": 20,
   "13d4908de5b2d654028e912f61070b17e3b0509a4eefc29f45cd395e3484a648": 25,
+  "64dbc387e755b3b5c4529cd966c946ce4818f0eb6a70ac5c672c02143f43ed9d": 30,
 };
 
 export async function POST(request: Request) {
