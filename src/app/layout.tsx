@@ -3,7 +3,6 @@ import { Inter, Poppins, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { ChannelBanner } from "@/components/ChannelBanner";
 import { Header } from "@/components/Header";
-import { TestPayBar } from "@/components/TestPayBar";
 import { Footer } from "@/components/Footer";
 import { FloatingWidgets } from "@/components/FloatingWidgets";
 import { site } from "@/lib/site";
@@ -64,7 +63,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-screen flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <Header />
-        <TestPayBar />
         <ChannelBanner />
         <main className="flex-1">{children}</main>
         <Footer />

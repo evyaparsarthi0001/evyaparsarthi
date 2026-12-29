@@ -3,6 +3,7 @@ import { ShieldCheck } from "lucide-react";
 import { CtaBanner } from "@/components/sections";
 import { PageHero } from "@/components/ui";
 import { ToolGrid } from "@/components/ToolGrid";
+import { DonateCard } from "@/components/DonateCard";
 
 export const metadata: Metadata = {
   title: "Free Seller Tools",
@@ -22,6 +23,8 @@ export default function ToolsPage() {
           </div>
 
           <ToolGrid />
+
+          <DonateCard />
         </div>
       </section>
 
