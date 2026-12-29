@@ -1,9 +1,8 @@
 "use client";
 
 import { MarketLogo } from "@/components/MarketLogo";
-import { rupees, serviceId } from "@/lib/payments";
+import { serviceId } from "@/lib/payments";
 import { PayButton } from "./PayButton";
-import { useCoupon } from "./Coupon";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -270,10 +269,8 @@ const catStyle = {
 export function RegistrationGrid({ items = registrationServices }: { items?: RegService[] }) {
   const [cat, setCat] = useState<(typeof cats)[number]>("All services");
   const list = cat === "All services" ? items : items.filter((s) => s.category === cat);
-  const { applied, cut, box } = useCoupon("service fees");
   return (
     <div>
-      {box}
       <div className="mb-8 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Filter services">
         {cats.map((c) => (
           <button
@@ -294,7 +291,6 @@ export function RegistrationGrid({ items = registrationServices }: { items?: Reg
             const st = catStyle[s.category];
             /* "₹9,500 + govt. fees" shows the amount large and the rest underneath */
             const [, amount, extra] = s.price.match(/^(\S+)\s*(.*)$/) ?? ["", s.price, ""];
-            const fee = Number(amount.replace(/[^0-9]/g, ""));
             return (
             <motion.article
               layout
@@ -310,10 +306,10 @@ export function RegistrationGrid({ items = registrationServices }: { items?: Reg
               <span className={`text-xs font-bold tracking-wider uppercase ${st.ink}`}>{s.category}</span>
               <h3 className="mt-2 text-lg font-extrabold text-navy">{s.name}</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{s.text}</p>
-              <p className="mt-4">{applied && <s className="mr-2 text-lg text-muted"><span className="sr-only">Fee without code </span>{amount}</s>}<span className="sr-only">Our fee </span><span className="text-3xl font-extrabold text-navy">{applied ? rupees(cut(fee)) : amount}</span>{extra && <span className="ml-1 text-sm font-bold text-muted">{extra}</span>}</p>
+              <p className="mt-4"><span className="sr-only">Our fee </span><span className="text-3xl font-extrabold text-navy">{amount}</span>{extra && <span className="ml-1 text-sm font-bold text-muted">{extra}</span>}</p>
               {s.time && <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-muted"><Clock aria-hidden className="h-4 w-4" />{s.time}</p>}
-              <PayButton item={serviceId(s.name)} amount={cut(fee)} code={applied?.code} className={`btn mt-5 w-full text-sm text-white ${st.btn}`} />
-              <a href={waLink(`Hi, I want ${s.name} (${s.price}${applied ? `, code ${applied.code}` : ""}). Please share the document list.`)} target="_blank" rel="noopener" className={`mt-3 text-sm font-bold underline underline-offset-4 ${st.ink}`}>Enquire first</a>
+              <PayButton item={serviceId(s.name)} amount={Number(amount.replace(/[^0-9]/g, ""))} className={`btn mt-5 w-full text-sm text-white ${st.btn}`} />
+              <a href={waLink(`Hi, I want ${s.name} (${s.price}). Please share the document list.`)} target="_blank" rel="noopener" className={`mt-3 text-sm font-bold underline underline-offset-4 ${st.ink}`}>Enquire first</a>
             </motion.article>
             );
           })}

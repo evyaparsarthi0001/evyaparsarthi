@@ -5,7 +5,6 @@ import { Check, Gift, IndianRupee, Store, TrendingUp } from "lucide-react";
 import { pricing, waLink } from "@/lib/site";
 import { growthId, listingId, storeId } from "@/lib/payments";
 import { PayButton } from "./PayButton";
-import { useCoupon } from "./Coupon";
 import { Reveal } from "./interactive";
 import { MarketLogo } from "./MarketLogo";
 
@@ -25,7 +24,6 @@ const store: Record<Market, { title: string; content: string; card: string; ink:
 export function PricingPlans({ market: initial = "Amazon" }: { market?: Market }) {
   const [market, setMarket] = useState<Market>(initial);
   const [sel, setSel] = useState(2); // index of selected duration, default 3 months
-  const { applied, cut, box } = useCoupon();
   const options = market === "Meesho" ? pricing.meesho.options : pricing.package.options;
   const storePrice = market === "Meesho" ? pricing.meesho.brandStorePrice : pricing.brandStore.price;
   const opt = options[sel];
@@ -45,8 +43,6 @@ export function PricingPlans({ market: initial = "Amazon" }: { market?: Market }
           </button>
         ))}
       </div>
-
-      {box}
 
       <div className="grid items-stretch gap-6 lg:grid-cols-3">
         {/* free */}
@@ -81,31 +77,25 @@ export function PricingPlans({ market: initial = "Amazon" }: { market?: Market }
                 </button>
               ))}
             </div>
-            {!applied && mrp > opt.total && (
+            {mrp > opt.total && (
               <p className="relative mt-5 flex flex-wrap items-center gap-2">
                 <s className="text-xl text-blue-200">MRP {inr(mrp)}</s>
                 <span className="rounded-full bg-emerald-400 px-3 py-1 text-xs font-extrabold text-navy">{off(mrp, opt.total)}% {market === "Meesho" ? "Meesho discount" : "off"}</span>
               </p>
             )}
-            {applied && (
-              <p className="relative mt-5 flex flex-wrap items-center gap-2">
-                <s className="text-xl text-blue-200"><span className="sr-only">Price without code </span>{inr(opt.total)}</s>
-                <span className="rounded-full bg-emerald-400 px-3 py-1 text-xs font-extrabold text-navy">{applied.percent}% code discount</span>
-              </p>
-            )}
-            <p className={`relative flex flex-wrap items-center gap-x-2 gap-y-1 ${applied || mrp > opt.total ? "mt-1" : "mt-5"}`} aria-live="polite">
-              <span className="text-5xl font-extrabold">{inr(cut(opt.total))}</span>
+            <p className={`relative flex flex-wrap items-center gap-x-2 gap-y-1 ${mrp > opt.total ? "mt-1" : "mt-5"}`} aria-live="polite">
+              <span className="text-5xl font-extrabold">{inr(opt.total)}</span>
               <span className="text-blue-200">total</span>
             </p>
-            <p className="relative mt-1 text-sm text-blue-100">{opt.months > 1 ? `About ${inr(cut(perMonth))} a month. ` : ""}Pay once for the {opt.months === 1 ? "month" : `${opt.months} months`}.</p>
+            <p className="relative mt-1 text-sm text-blue-100">{opt.months > 1 ? `About ${inr(perMonth)} a month. ` : ""}Pay once for the {opt.months === 1 ? "month" : `${opt.months} months`}.</p>
             <p className="relative mt-4 rounded-xl border border-white/15 bg-white/10 p-3 text-sm text-blue-100">{pricing.package.note}</p>
             <ul className="relative mt-6 flex-1 space-y-3">
               {pricing.package.items.map((t) => (
                 <li key={t} className="flex items-start gap-2.5 text-[15px]"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-accent text-navy"><Check className="h-3.5 w-3.5" strokeWidth={3} /></span>{t}</li>
               ))}
             </ul>
-            <PayButton item={growthId(market, opt.months)} amount={cut(opt.total)} code={applied?.code} className="btn btn-accent relative mt-8 w-full py-3.5 text-base" />
-            <a href={waLink(`Hi, I'm interested in the ${market} Growth package for ${opt.months} ${opt.months === 1 ? "month" : "months"} (${inr(cut(opt.total))}).`)} target="_blank" rel="noopener" className="relative mt-3 block text-center text-sm font-bold text-blue-100 underline underline-offset-4">Ask a question first</a>
+            <PayButton item={growthId(market, opt.months)} amount={opt.total} className="btn btn-accent relative mt-8 w-full py-3.5 text-base" />
+            <a href={waLink(`Hi, I'm interested in the ${market} Growth package for ${opt.months} ${opt.months === 1 ? "month" : "months"} (${inr(opt.total)}).`)} target="_blank" rel="noopener" className="relative mt-3 block text-center text-sm font-bold text-blue-100 underline underline-offset-4">Ask a question first</a>
           </article>
         </Reveal>
 
@@ -118,27 +108,21 @@ export function PricingPlans({ market: initial = "Amazon" }: { market?: Market }
               <span className="rounded-xl bg-white px-3 py-1.5 shadow-md"><MarketLogo name={market} size="sm" /></span>
             </div>
             <p className="mt-4 text-sm font-extrabold tracking-wider text-accent uppercase">{store[market].title}</p>
-            {!applied && storePrice < pricing.brandStore.price && (
+            {storePrice < pricing.brandStore.price && (
               <p className="mt-3 flex flex-wrap items-center gap-2">
                 <s className="text-xl text-white/70"><span className="sr-only">Standard price </span>{inr(pricing.brandStore.price)}</s>
                 <span className="rounded-full bg-emerald-400 px-3 py-1 text-xs font-extrabold text-navy">{off(pricing.brandStore.price, storePrice)}% Meesho discount</span>
               </p>
             )}
-            {applied && (
-              <p className="mt-3 flex flex-wrap items-center gap-2">
-                <s className="text-xl text-white/70"><span className="sr-only">Price without code </span>{inr(storePrice)}</s>
-                <span className="rounded-full bg-emerald-400 px-3 py-1 text-xs font-extrabold text-navy">{applied.percent}% code discount</span>
-              </p>
-            )}
-            <p className={`${applied || storePrice < pricing.brandStore.price ? "mt-1" : "mt-2"} flex items-baseline gap-1`}><span className="text-5xl font-extrabold">{inr(cut(storePrice))}</span><span className="text-white/80">one time</span></p>
+            <p className={`${storePrice < pricing.brandStore.price ? "mt-1" : "mt-2"} flex items-baseline gap-1`}><span className="text-5xl font-extrabold">{inr(storePrice)}</span><span className="text-white/80">one time</span></p>
             <p className="mt-3 rounded-xl border border-white/15 bg-white/10 p-3 text-sm text-white">{bs.note.replace("Amazon", market)}</p>
             <ul className="mt-6 flex-1 space-y-3">
               {bs.items.map((t) => (
                 <li key={t} className="flex items-start gap-2.5 text-[15px]"><span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white ${store[market].ink}`}><Check className="h-3.5 w-3.5" strokeWidth={3} /></span>{t.replace("A+ content", store[market].content)}</li>
               ))}
             </ul>
-            <PayButton item={storeId(market)} amount={cut(storePrice)} code={applied?.code} className={`btn mt-8 w-full bg-white py-3.5 text-base ${store[market].ink}`} />
-            <a href={waLink(`Hi, I want the ${store[market].title} (up to 200 SKUs, Rs ${cut(storePrice).toLocaleString("en-IN")}).`)} target="_blank" rel="noopener" className="mt-3 block text-center text-sm font-bold text-white underline underline-offset-4">Ask a question first</a>
+            <PayButton item={storeId(market)} amount={storePrice} className={`btn mt-8 w-full bg-white py-3.5 text-base ${store[market].ink}`} />
+            <a href={waLink(`Hi, I want the ${store[market].title} (up to 200 SKUs, Rs ${storePrice.toLocaleString("en-IN")}).`)} target="_blank" rel="noopener" className="mt-3 block text-center text-sm font-bold text-white underline underline-offset-4">Ask a question first</a>
           </article>
         </Reveal>
       </div>
@@ -149,19 +133,13 @@ export function PricingPlans({ market: initial = "Amazon" }: { market?: Market }
           {pricing.listing.tiers.map((t) => (
             <article key={t.id} className={`flex flex-col rounded-3xl border-2 bg-white p-8 shadow-[0_24px_50px_-32px_rgba(26,86,219,0.6)] ${t.extra ? "border-accent" : "border-blue-100"}`}>
               <p className="text-sm font-extrabold tracking-wider text-brand uppercase">{t.name}</p>
-              {applied && (
-                <p className="mt-3 flex flex-wrap items-center gap-2">
-                  <s className="text-xl text-muted"><span className="sr-only">Price without code </span>{inr(t.total)}</s>
-                  <span className="rounded-full bg-emerald-400 px-3 py-1 text-xs font-extrabold text-navy">{applied.percent}% code discount</span>
-                </p>
-              )}
-              <p className="mt-2 text-4xl font-extrabold text-navy">{inr(cut(t.total))}</p>
+              <p className="mt-2 text-4xl font-extrabold text-navy">{inr(t.total)}</p>
               <ul className="mt-5 flex-1 space-y-3">
                 {[...pricing.listing.items, ...(t.extra ? [t.extra] : [])].map((i) => (
                   <li key={i} className="flex items-start gap-2.5 text-[15px]"><Check className="mt-0.5 h-5 w-5 shrink-0 text-success" />{i}</li>
                 ))}
               </ul>
-              <PayButton item={listingId(market, t.id)} amount={cut(t.total)} code={applied?.code} className="btn btn-accent mt-8 w-full py-3.5 text-base" />
+              <PayButton item={listingId(market, t.id)} amount={t.total} className="btn btn-accent mt-8 w-full py-3.5 text-base" />
             </article>
           ))}
         </div>
