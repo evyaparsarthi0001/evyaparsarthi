@@ -24,7 +24,7 @@ export function Header() {
         <div className="container-x flex h-[74px] items-center justify-between gap-4">
           <Logo />
 
-          <nav className="hidden items-center lg:flex" aria-label="Main">
+          <nav className="hidden items-center xl:flex" aria-label="Main">
             {nav.map((item) =>
               item.children ? (
                 <div key={item.label} className="group relative">
@@ -53,7 +53,7 @@ export function Header() {
             )}
           </nav>
 
-          <div className="hidden items-center gap-1.5 lg:flex">
+          <div className="hidden items-center gap-1.5 xl:flex">
             <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Instagram" className="hidden 2xl:grid h-9 w-9 place-items-center rounded-full text-muted hover:bg-brand-soft hover:text-brand">
               <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" /></svg>
             </a>
@@ -65,7 +65,7 @@ export function Header() {
           </div>
 
           <button
-            className="rounded-lg p-2 text-navy lg:hidden"
+            className="rounded-lg p-2 text-navy xl:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
@@ -81,7 +81,7 @@ export function Header() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="absolute inset-x-0 top-full max-h-[80vh] overflow-y-auto border-b border-line bg-white shadow-xl lg:hidden"
+            className="absolute inset-x-0 top-full max-h-[80vh] overflow-y-auto border-b border-line bg-white shadow-xl xl:hidden"
             aria-label="Mobile"
           >
             <div className="container-x py-4">
