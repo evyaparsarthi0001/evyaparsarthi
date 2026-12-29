@@ -48,6 +48,7 @@ export const nav = [
     ],
   },
   { label: "Registrations", href: "/business-registration-services" },
+  { label: "Payment", href: "/payment" },
   { label: "Learn", href: "/learn" },
   { label: "Seller Tools", href: "/tools" },
   { label: "Cities", href: "/city" },

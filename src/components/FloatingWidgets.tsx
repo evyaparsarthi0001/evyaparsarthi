@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Rocket, X } from "lucide-react";
 import { waLink } from "@/lib/site";
@@ -14,6 +15,8 @@ const offers = [
 ];
 
 export function FloatingWidgets() {
+  /* The pop-ups would cover the total on the payment page. */
+  const paying = usePathname() === "/payment";
   const [leadOpen, setLeadOpen] = useState(false);
   const [offerOpen, setOfferOpen] = useState(false);
   const [offer, setOffer] = useState(0);
@@ -67,7 +70,7 @@ export function FloatingWidgets() {
     <>
       {/* Lead widget */}
       <AnimatePresence>
-        {leadOpen && (
+        {leadOpen && !paying && (
           <motion.div
             initial={{ opacity: 0, y: 30, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -112,7 +115,7 @@ export function FloatingWidgets() {
 
       {/* Offer card */}
       <AnimatePresence>
-        {offerOpen && (
+        {offerOpen && !paying && (
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}

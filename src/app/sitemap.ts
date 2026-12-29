@@ -10,7 +10,7 @@ const lastModified = new Date("2026-12-21");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => `${site.url}${path}`;
-  const top = ["/", "/services", "/business-registration-services", "/city", "/blog", "/offers", "/calculators", "/tools", "/learn", "/about-us", "/contact-us"];
+  const top = ["/", "/services", "/business-registration-services", "/payment", "/city", "/blog", "/offers", "/calculators", "/tools", "/learn", "/about-us", "/contact-us"];
 
   return [
     ...top.map((p) => ({ url: url(p), lastModified, changeFrequency: "weekly" as const, priority: p === "/" ? 1 : 0.8 })),

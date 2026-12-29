@@ -9,6 +9,7 @@ const quickLinks = [
   ["/", "Home"],
   ["/services", "Services"],
   ["/business-registration-services", "GST and registrations"],
+  ["/payment", "Pay online"],
   ["/#pricing", "Pricing"],
   ["/offers", "Launch offers"],
   ["/city", "Cities we serve"],
