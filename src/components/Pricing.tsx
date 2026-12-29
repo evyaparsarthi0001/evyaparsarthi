@@ -29,13 +29,11 @@ export function PricingPlans({ market: initial = "Amazon" }: { market?: Market }
   const options = market === "Meesho" ? pricing.meesho.options : pricing.package.options;
   const storePrice = market === "Meesho" ? pricing.meesho.brandStorePrice : pricing.brandStore.price;
   const opt = options[sel];
-  /* Meesho is shown as a discount on the standard price that the other marketplaces pay. */
-  const usual = pricing.package.options[sel].total;
+  /* The crossed-out MRP is the same for every marketplace. */
+  const mrp = pricing.package.options[sel].mrp;
   const off = (was: number, now: number) => Math.round((1 - now / was) * 100);
   const perMonth = Math.round(opt.total / opt.months);
   const bs = pricing.brandStore;
-  const monthly = options[0].total;
-  const saving = (o: { months: number; total: number }) => monthly * o.months - o.total;
 
   return (
     <>
@@ -83,16 +81,10 @@ export function PricingPlans({ market: initial = "Amazon" }: { market?: Market }
                 </button>
               ))}
             </div>
-            {!applied && market === "Meesho" && (
+            {!applied && mrp > opt.total && (
               <p className="relative mt-5 flex flex-wrap items-center gap-2">
-                <s className="text-xl text-blue-200"><span className="sr-only">Standard price </span>{inr(usual)}</s>
-                <span className="rounded-full bg-emerald-400 px-3 py-1 text-xs font-extrabold text-navy">{off(usual, opt.total)}% Meesho discount</span>
-              </p>
-            )}
-            {!applied && market !== "Meesho" && saving(opt) > 0 && (
-              <p className="relative mt-5 flex flex-wrap items-center gap-2">
-                <s className="text-xl text-blue-200"><span className="sr-only">Price paid month by month </span>{inr(monthly * opt.months)}</s>
-                <span className="rounded-full bg-emerald-400 px-3 py-1 text-xs font-extrabold text-navy">{off(monthly * opt.months, opt.total)}% off monthly price</span>
+                <s className="text-xl text-blue-200">MRP {inr(mrp)}</s>
+                <span className="rounded-full bg-emerald-400 px-3 py-1 text-xs font-extrabold text-navy">{off(mrp, opt.total)}% {market === "Meesho" ? "Meesho discount" : "off"}</span>
               </p>
             )}
             {applied && (
@@ -101,7 +93,7 @@ export function PricingPlans({ market: initial = "Amazon" }: { market?: Market }
                 <span className="rounded-full bg-emerald-400 px-3 py-1 text-xs font-extrabold text-navy">{applied.percent}% code discount</span>
               </p>
             )}
-            <p className={`relative flex flex-wrap items-center gap-x-2 gap-y-1 ${applied || market === "Meesho" || saving(opt) > 0 ? "mt-1" : "mt-5"}`} aria-live="polite">
+            <p className={`relative flex flex-wrap items-center gap-x-2 gap-y-1 ${applied || mrp > opt.total ? "mt-1" : "mt-5"}`} aria-live="polite">
               <span className="text-5xl font-extrabold">{inr(cut(opt.total))}</span>
               <span className="text-blue-200">total</span>
             </p>

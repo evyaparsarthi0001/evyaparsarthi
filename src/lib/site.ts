@@ -258,9 +258,9 @@ export const pricing = {
       "Listing and account support",
     ],
     options: [
-      { months: 1, total: 4999 },
-      { months: 2, total: 9499 },
-      { months: 3, total: 13499 },
+      { months: 1, total: 4999, mrp: 4999 },
+      { months: 2, total: 9499, mrp: 9999 },
+      { months: 3, total: 13499, mrp: 14999 },
     ],
   },
   /* Meesho is priced lower than the other marketplaces. */
