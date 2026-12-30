@@ -64,9 +64,10 @@ npm run start
 - [ ] Set `site.url` to match exactly (with or without `www`) and redeploy
 - [x] Domain email: contact@evyaparsarthi.com (Hostinger)
 
-## 7. Get found on Google
+## 7. Get found on Google and Bing
 
 - [ ] Add the domain to Google Search Console and submit `/sitemap.xml`
+- [ ] After each upload with new or changed pages, run `node scripts/indexnow.mjs` to tell Bing (used by Microsoft Edge)
 - [ ] Check `/robots.txt` and `/sitemap.xml` open correctly
 - [ ] Create a Google Business Profile (you have an office in Ranchi)
 - [ ] Share the link on WhatsApp and check the preview card
