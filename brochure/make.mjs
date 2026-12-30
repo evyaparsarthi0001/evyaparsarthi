@@ -47,6 +47,7 @@ const EN = {
   growMsg: (m, n) => `I want the Growth package for ${n} on ${m}.`, storeMsg: (m) => `I want a brand store and A+ content on ${m}.`, my: "(Amazon / Flipkart / Myntra):",
   growInc: "Growth package includes", growItems: pricing.package.items, storeInc: "Brand store includes", storeItems: ["Brand store design and set-up", "A+ content for up to 200 SKUs", "Your photos and video, some enhanced by us", "One round of changes"],
   fine: "Brand store is for sellers with a registered brand. Flipkart calls A+ content \"Rich Product Description\". Marketplace fees and ad spend are paid by the seller.",
+  list: ["No trademark? Get 100 listings", "A+ quality images and detailed descriptions. No brand store needed.", "100 listings", "with 100 videos", "I want the listing package: 100 listings.", "I want the listing package: 100 listings with one video for each product."],
   custom: ["Need a custom plan?", "Many products or more than one marketplace? Ask us.", "Ask for a price", "I need a custom plan."],
   p4: ["GST and registrations", "Tap any service to ask about it. We confirm government fees before we start.", "कागज़ी काम हम पर छोड़िए।"],
   cats: { "GST and tax": "GST and tax", Registration: "Registration", "Licences and IP": "Licences and IP", "Loan reports": "Loan reports" },
@@ -74,6 +75,7 @@ const HI = {
   growMsg: (m, n) => `मुझे ${m} के लिए ${n} का ग्रोथ पैकेज चाहिए।`, storeMsg: (m) => `मुझे ${m} के लिए ब्रांड स्टोर और A+ कंटेंट चाहिए।`, my: "(Amazon / Flipkart / Myntra)",
   growInc: "ग्रोथ पैकेज में क्या मिलेगा", growItems: ["आपके अकाउंट के लिए अकाउंट मैनेजर", "विज्ञापन में सुधार और जाँच", "अगले कदम के साथ मासिक रिपोर्ट", "लिस्टिंग और अकाउंट सपोर्ट"], storeInc: "ब्रांड स्टोर में क्या मिलेगा", storeItems: ["ब्रांड स्टोर का डिज़ाइन और सेटअप", "200 SKU तक A+ कंटेंट", "फोटो और वीडियो आपके, कुछ हम बेहतर करेंगे", "एक बार बदलाव की सुविधा"],
   fine: "ब्रांड स्टोर रजिस्टर्ड ब्रांड वाले सेलर के लिए है। Flipkart पर A+ कंटेंट को \"Rich Product Description\" कहते हैं। मार्केटप्लेस की फीस और विज्ञापन का खर्च सेलर देता है।",
+  list: ["ट्रेडमार्क नहीं है? 100 लिस्टिंग लें", "बेहतरीन फोटो और पूरा विवरण। ब्रांड स्टोर की ज़रूरत नहीं।", "100 लिस्टिंग", "100 वीडियो के साथ", "मुझे 100 लिस्टिंग का पैकेज चाहिए।", "मुझे 100 लिस्टिंग का पैकेज चाहिए, हर प्रोडक्ट के एक वीडियो के साथ।"],
   custom: ["अपने हिसाब का प्लान चाहिए?", "ज़्यादा प्रोडक्ट या एक से ज़्यादा मार्केटप्लेस? हमसे पूछें।", "कीमत पूछें", "मुझे अपने हिसाब का प्लान चाहिए।"],
   p4: ["GST और रजिस्ट्रेशन", "किसी भी सर्विस पर टैप करके पूछें। सरकारी फीस हम काम शुरू करने से पहले बताते हैं।", ""],
   cats: { "GST and tax": "GST और टैक्स", Registration: "रजिस्ट्रेशन", "Licences and IP": "लाइसेंस और ट्रेडमार्क", "Loan reports": "लोन रिपोर्ट" },
@@ -112,15 +114,15 @@ ${T.services.map(([t, d], i) => { const y = 205 + i * 121; return dot(85, y, i +
 /* page 3: prices, one block for Amazon, Flipkart and Myntra and one for Meesho */
 const o = pricing.package.options, m = pricing.meesho;
 const img = (n, x = "svg") => `<span class="lg"><img class="${n}" src="${art(n, x)}" alt="${n}"></span>`;
-const card = (top, label, p, was, msg, tone) => a(wa(msg), `<small>${top}</small><em>${label}</em>${was ? `<s>${inr(was)}</s>` : ""}<b>${inr(p)}</b>${was ? `<i>${T.off(Math.round((1 - p / was) * 100))}</i>` : ""}<u>${T.choose}</u>`, `class="plan ${tone}"`);
-const row = (tone, opts, store, was, wasStore, name) => `<div class="plans">${opts.map((x, i) => card(T.growth, T.mon(x.months), x.total, was && was[i].total, T.growMsg(name, T.mon(x.months)), tone)).join("")}${card(T.store, T.once, store, wasStore, T.storeMsg(name), `${tone} st`)}</div>`;
-const prices = `<h2 class="abs" style="left:52px;top:44px">${T.p3[0]}</h2>${T.p3[2] ? hiLine(T.p3[2], 98) : `<p class="abs sub" style="top:100px">${T.p3[1]}</p>`}
-${vroad("v3", 183, 1140, ["#2B84F6", "#0DB3A6", "#7A45F5", "#A3278F"])}
-${dot(85, 183, 1)}${abs(146, 160, 596, `<div class="hd"><h3 class="big">${T.free} <span style="color:#067D74">₹0</span></h3><span>${T.freeFor}</span></div><div class="two">${li(T.freeItems)}</div>`)}
-${dot(85, 334, 2)}${abs(146, 311, 596, `<div class="hd"><h3 class="big">${T.three}</h3></div><div class="lgs">${img("amazon")}${img("flipkart")}${img("myntra")}<span class="nt">${T.threeNote}</span></div>${row("", o, pricing.brandStore.price, null, 0, T.my)}`)}
-${dot(85, 568, 3)}${abs(146, 540, 596, `<div class="msh"><div class="hd"><h3 class="big">${T.meesho}</h3>${img("meesho", "png")}<span class="nt">${T.meeshoNote}</span></div>${row("me", m.options, m.brandStorePrice, o, pricing.brandStore.price, "Meesho")}</div>`)}
-${abs(146, 792, 596, `<div class="inc"><div><h3>${T.growInc}</h3>${li(T.growItems)}</div><div><h3>${T.storeInc}</h3>${li(T.storeItems)}</div></div><p class="tiny">${T.p3[1]} ${T.fine}</p>`)}
-<div class="abs bar" style="left:146px;top:984px;padding:13px 20px"><div><h3>${T.custom[0]}</h3><p>${T.custom[1]}</p></div><div class="btns">${chat(T.custom[3], T.custom[2])}</div></div>${foot(3)}`;
+const card = (top, label, p, was, msg, tone) => a(wa(msg), `<small>${top}</small><em>${label}</em>${was ? `<span class="w"><s>${inr(was)}</s> <i>${T.off(Math.round((1 - p / was) * 100))}</i></span>` : ""}<b>${inr(p)}</b><u>${T.choose}</u>`, `class="plan ${tone}"`);
+const row = (tone, opts, store, was, wasStore, name) => `<div class="plans">${opts.map((x, i) => card(T.growth, T.mon(x.months), x.total, was[i].mrp > x.total ? was[i].mrp : null, T.growMsg(name, T.mon(x.months)), tone)).join("")}${card(T.store, T.once, store, wasStore, T.storeMsg(name), `${tone} st`)}</div>`;
+const prices = `<h2 class="abs" style="left:52px;top:36px">${T.p3[0]}</h2>${T.p3[2] ? hiLine(T.p3[2], 88) : `<p class="abs sub" style="top:90px">${T.p3[1]}</p>`}
+${vroad("v3", 163, 1140, ["#2B84F6", "#0DB3A6", "#7A45F5", "#A3278F"])}
+${dot(85, 163, 1)}${abs(146, 140, 596, `<div class="hd"><h3 class="big">${T.free} <span style="color:#067D74">₹0</span></h3><span>${T.freeFor}</span></div><div class="two">${li(T.freeItems)}</div>`)}
+${dot(85, 311, 2)}${abs(146, 288, 596, `<div class="hd"><h3 class="big">${T.three}</h3></div><div class="lgs">${img("amazon")}${img("flipkart")}${img("myntra")}<span class="nt">${T.threeNote}</span></div>${row("", o, pricing.brandStore.price, o, null, T.my)}`)}
+${dot(85, 556, 3)}${abs(146, 528, 596, `<div class="msh"><div class="hd"><h3 class="big">${T.meesho}</h3>${img("meesho", "png")}<span class="nt">${T.meeshoNote}</span></div>${row("me", m.options, m.brandStorePrice, o, pricing.brandStore.price > m.brandStorePrice ? pricing.brandStore.price : null, "Meesho")}</div>`)}
+${abs(146, T.lang === "hi" ? 762 : 752, 596, `<div class="inc"><div><h3>${T.growInc}</h3>${li(T.growItems)}</div><div><h3>${T.storeInc}</h3>${li(T.storeItems)}</div></div><p class="tiny">${T.p3[1]} ${T.fine} ${a(wa(T.custom[3]), `<b>${T.custom[1]}</b>`)}</p>`)}
+<div class="abs bar" style="left:146px;top:966px;padding:12px 18px"><div><h3>${T.list[0]}</h3><p>${T.list[1]}</p></div><div class="btns">${pricing.listing.tiers.map((t, i) => a(wa(T.list[4 + i]), `<span><b>${inr(t.total)}</b><small>${T.list[2 + i]}</small></span>`, 'class="btn call lp"')).join("")}</div></div>${foot(3)}`;
 
 /* page 4: registrations, founders, contact */
 const cats = [["GST and tax", "#1B63D8"], ["Registration", "#067D74"], ["Licences and IP", "#C2410C"], ["Loan reports", "#5A2BE8"]];
@@ -159,9 +161,10 @@ ul{list-style:none}li{font-size:15px;line-height:1.35;padding:4px 0 4px 22px;pos
 .foot{position:absolute;left:146px;right:52px;bottom:34px;display:flex;justify-content:space-between;font-size:13px;color:#4d4a6b}`;
 const extra = `.hi{font-size:23px;font-weight:600;color:#5A2BE8}.hi.sm{font-size:15px}
 .hd{display:flex;align-items:center;gap:12px}.hd>span:last-child{font-size:14.500px;color:#4d4a6b}.lgs{display:flex;gap:8px;align-items:center;margin-top:8px}.lg{height:38px;width:100px;background:#fff;border:1px solid #EAE3D6;border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden}.lg img{max-width:78%;max-height:68%}.lg img.flipkart{width:92%;height:100%;max-width:none;max-height:none;object-fit:cover}.lg img.meesho{max-height:92%}.nt{font-size:14.500px;color:#4d4a6b;margin-left:4px}
-.plans{grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}.plan{padding:10px 12px}.plan small{font-size:13px;display:block}.plan em{font-style:normal;font-weight:700;font-size:15px;display:block}.plan s{font-size:14px;color:#6b6880}.plan b{font-size:25px}.plan i{font-size:13px;margin:0 0 1px}.plan.st{background:#FFF3D0;border-color:#EBCB6B}
+.plans{grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}.plan{padding:10px 12px}.plan small{font-size:13px;display:block}.plan em{font-style:normal;font-weight:700;font-size:15px;display:block}.plan s{font-size:14px;color:#6b6880}.plan b{font-size:25px}.plan i{font-size:12.5px;margin:0;display:inline}.plan .w{display:block;white-space:nowrap;letter-spacing:-.02em}.plan.me .w i{color:#8A1C7C}.plan.st{background:#FFF3D0;border-color:#EBCB6B}
 .msh{background:#F9E9F5;border:1.500px solid #DDA9D3;border-radius:18px;padding:12px 14px 14px;margin:0 -14px 0 -4px}.msh .big{color:#7A1670}.plan.me b{color:#7A1670}.plan.me s{margin-right:4px}
 .two{margin-top:6px}.inc{display:grid;grid-template-columns:1fr 1fr;gap:20px}.inc h3{font-size:17px;margin-bottom:3px}.inc li{font-size:14px;padding:3px 0 3px 22px}.inc li:before{top:8px}.tiny{font-size:12px;line-height:1.4;margin-top:8px}
+.lp{height:54px;padding:0 14px;line-height:1.15;color:#1E1548}.lp b{font-size:20px;display:block}.lp small{font-size:12.5px;font-weight:600}.bar:has(.lp) h3{font-size:19px}.bar:has(.lp) p{font-size:13.5px}
 [lang=hi] h1,[lang=hi] h2,[lang=hi] h3{letter-spacing:0;line-height:1.3}[lang=hi] h1{font-size:64px;line-height:1.25;margin-top:-14px}[lang=hi] h2{font-size:40px;margin-top:-4px}[lang=hi] .big{font-size:26px}[lang=hi] .lk b{letter-spacing:0}[lang=hi] .bar h3{font-size:19px}[lang=hi] .btn{font-size:15px}`;
 writeFileSync(new URL(`./${T.file}.html`, import.meta.url), `<!doctype html><html lang="${T.lang}"><meta charset="utf-8"><title>${site.name} – ${T.lang === "hi" ? "सेलर ब्रोशर" : "Seller brochure"}</title><style>${css}${extra}</style><body>${[cover, services, prices, contact].map((p) => `<section class="pg">${p}</section>`).join("")}</body></html>`);
 }

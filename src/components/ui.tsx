@@ -13,7 +13,7 @@ export function Logo({ light = false }: { light?: boolean }) {
     <Link href="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap" aria-label="E Vyapar Sarthi home">
       {/* made by brand/make-logo.mjs; a plain img because next/image adds nothing for an SVG */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/logo-mark.svg" alt="" width={48} height={48} className="h-12 w-12 shrink-0" />
+      <img src="/brand/logo-mark.svg" alt="E Vyapar Sarthi logo" aria-hidden width={48} height={48} className="h-12 w-12 shrink-0" />
       <span className="leading-tight">
         <span className={`block text-[19px] font-extrabold tracking-tight ${light ? "text-white" : "text-navy"}`}>
           E Vyapar <span className={light ? "text-accent" : "text-[#5A2BE8]"}>Sarthi</span>

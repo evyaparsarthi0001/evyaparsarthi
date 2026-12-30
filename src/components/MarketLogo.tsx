@@ -11,7 +11,7 @@ export function MarketLogo({ name, size = "md", decorative = false }: { name: st
   return (
     <span className={`relative inline-block shrink-0 overflow-hidden ${sizes[size]}`}>
       {/* the Flipkart file has wide empty space above and below, so it is cropped rather than fitted */}
-      <Image src={`/logos/${file}`} alt={decorative ? "" : `${name} logo`} fill sizes="144px" unoptimized className={name === "Flipkart" ? "scale-125 object-cover" : "object-contain"} />
+      <Image src={`/logos/${file}`} alt={`${name} logo`} aria-hidden={decorative || undefined} fill sizes="144px" unoptimized className={name === "Flipkart" ? "scale-125 object-cover" : "object-contain"} />
     </span>
   );
 }
