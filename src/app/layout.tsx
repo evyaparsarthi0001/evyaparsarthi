@@ -41,6 +41,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   // let Google show large pictures and longer text from our pages
+  // proves to Bing Webmaster Tools that the site is ours; keep it here
+  verification: { other: { "msvalidate.01": "A2D505E985EB13EA6E737DDED1DC26D3" } },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
 };
 
