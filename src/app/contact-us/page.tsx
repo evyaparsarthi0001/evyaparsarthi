@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowRight, Clock, Mail, Phone, TrendingUp } from "lucide-react";
+import { Breadcrumbs } from "@/components/JsonLd";
 import { PostCard } from "@/components/BlogList";
 import { Faq, LeadForm, Reveal } from "@/components/interactive";
 import { ProcessTimeline } from "@/components/sections";
@@ -8,8 +9,8 @@ import { posts } from "@/lib/blog";
 import { faqs, site, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
-  description: "Get a free seller account audit. Contact E Vyapar Sarthi on WhatsApp, phone or email.",
+  title: "Contact Us for a Free Seller Account Audit",
+  description: "Talk to E Vyapar Sarthi on WhatsApp, phone or email. Get a free audit of your Amazon, Flipkart, Myntra or Meesho seller account, in Hindi or English.",
 };
 
 const steps = [
@@ -27,6 +28,7 @@ export default function ContactPage() {
   ];
   return (
     <>
+      <Breadcrumbs trail={[["Contact us", "/contact-us"]]} />
       <section className="px-3 pt-6 sm:px-6">
         <div className="relative mx-auto max-w-7xl overflow-clip rounded-[32px] border border-orange-100 bg-gradient-to-br from-orange-50 via-white to-blue-100/70 py-14 sm:rounded-[48px] sm:py-16">
           <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-orange-200/50 blur-3xl" />

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Clock, Eye, HeartHandshake, MessageCircle, Phone, ShieldCheck, Target, Users } from "lucide-react";
+import { Breadcrumbs } from "@/components/JsonLd";
 import { Reveal } from "@/components/interactive";
 import { CtaBanner, MarketplaceGrid, ProcessTimeline, StatsRow } from "@/components/sections";
 import { PageHero, SectionHeading } from "@/components/ui";
 import { site, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About Us",
-  description: "Meet E Vyapar Sarthi: the team that manages seller accounts on Amazon, Flipkart, Myntra and Meesho.",
+  title: "About Evyapar Sarthi: Founders and Story",
+  description: "Meet E Vyapar Sarthi (also written Evyapar Sarthi): founders Shane Waris and Mohit Raj, and the team managing Amazon, Flipkart, Myntra and Meesho accounts.",
 };
 
 const tones = [
@@ -53,6 +54,7 @@ const founders = [
 export default function AboutPage() {
   return (
     <>
+      <Breadcrumbs trail={[["About us", "/about-us"]]} />
       <PageHero eyebrow="About us" title="Your sarthi for online selling" sub="In the Mahabharata, the sarthi guided the chariot through battle. We do the same for your business: steering it through the rules, competition and daily work of selling online." />
 
       <section className="py-20">
@@ -119,6 +121,28 @@ export default function AboutPage() {
                 </div>
               </Reveal>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-3 pb-10 sm:px-6">
+        <div className="mx-auto max-w-7xl rounded-[32px] border border-violet-200 bg-gradient-to-br from-violet-100/80 via-white to-blue-100/80 py-14 sm:rounded-[48px]">
+          <div className="container-x grid gap-10 lg:grid-cols-2">
+            <div>
+              <span className="eyebrow">Our name</span>
+              <h2 className="mt-4 text-3xl font-extrabold text-navy">What does E Vyapar Sarthi mean?</h2>
+              <p className="mt-5 leading-relaxed text-muted">&ldquo;E&rdquo; stands for online, &ldquo;vyapar&rdquo; (व्यापार) means business, and &ldquo;sarthi&rdquo; (सारथी) is the charioteer who guides the way. Together: the guide for your online business.</p>
+              <p className="mt-4 leading-relaxed text-muted">You may also see our name written as Evyapar Sarthi, E-Vyapar Sarthi, evyaparsarthi or ई व्यापार सारथी. They all mean us.</p>
+            </div>
+            <div>
+              <h3 className="text-xl font-extrabold text-navy">How to know it&apos;s really us</h3>
+              <ul className="mt-5 space-y-3 text-[15px] text-ink">
+                <li className="flex gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-success" />Our website is evyaparsarthi.in. The address evyaparsarthi.com brings you here too.</li>
+                <li className="flex gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-success" /><span>Our email is <a href={`mailto:${site.email}`} className="font-bold text-brand">{site.email}</a> and our phone and WhatsApp number is <a href={site.phoneHref} className="font-bold text-brand">{site.phoneDisplay}</a>.</span></li>
+                <li className="flex gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-success" />We manage seller accounts and registrations. We aren&apos;t a billing app, a loan company or a government scheme.</li>
+                <li className="flex gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-success" />Other businesses use similar names, and we have no link with them.</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>

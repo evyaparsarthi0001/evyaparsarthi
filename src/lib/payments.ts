@@ -4,6 +4,7 @@
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export const serviceId = (name: string) => slug(name);
+export const servicePath = (name: string) => `/business-registration-services/${slug(name)}`;
 export const growthId = (market: string, months: number) => `${slug(market)}-growth-${months}`;
 export const storeId = (market: string) => `${slug(market)}-store`;
 

@@ -54,8 +54,8 @@ export function LessonList({ slug, lessons, color, bg }: { slug: string; lessons
                 <span className="flex-1 font-extrabold text-navy">{l.title}</span>
                 <ChevronDown className={`h-5 w-5 shrink-0 text-muted transition ${isOpen ? "rotate-180" : ""}`} />
               </button>
-              {isOpen && (
-                <div className="border-t border-line px-5 pt-4 pb-5">
+              {/* closed lessons stay in the page so search engines can read them */}
+                <div hidden={!isOpen} className="border-t border-line px-5 pt-4 pb-5">
                   <p className="leading-relaxed text-ink">{l.body}</p>
                   {l.tip && (
                     <p className="mt-4 flex gap-2.5 rounded-xl bg-accent-soft p-3.5 text-sm text-ink">
@@ -75,7 +75,6 @@ export function LessonList({ slug, lessons, color, bg }: { slug: string; lessons
                   )}
                   </div>
                 </div>
-              )}
             </li>
           );
         })}

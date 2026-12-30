@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CheckCircle2, Clock, IndianRupee, Laptop, MapPin } from "lucide-react";
+import { Breadcrumbs, FaqJsonLd } from "@/components/JsonLd";
 import { Faq, LeadForm, RegistrationGrid, Reveal } from "@/components/interactive";
 import { CtaBanner } from "@/components/sections";
 import { SectionHeading, WhatsAppIcon } from "@/components/ui";
@@ -7,7 +8,7 @@ import { waLink } from "@/lib/site";
 import { Year } from "@/components/Year";
 
 export const metadata: Metadata = {
-  title: "GST & Company Registration from ₹500",
+  title: "GST Registration Online ₹1,000, ITR ₹500",
   description: "GST registration ₹1,000, GST returns ₹500, ITR ₹500, MSME ₹500, FSSAI ₹550, trademark ₹7,500, Pvt Ltd ₹9,500 + govt. fees and more. Fixed fees, 100% online.",
 };
 
@@ -28,6 +29,8 @@ const regFaqs = [
 export default function RegistrationsPage() {
   return (
     <>
+      <Breadcrumbs trail={[["Business registrations", "/business-registration-services"]]} />
+      <FaqJsonLd items={regFaqs} />
       <section className="px-3 pt-3 sm:px-6 sm:pt-6">
         <div className="relative mx-auto max-w-7xl overflow-clip rounded-[32px] bg-gradient-to-br from-navy via-brand to-violet-700 pt-14 pb-20 text-white sm:rounded-[48px]">
           <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-fuchsia-400/40 blur-3xl" />

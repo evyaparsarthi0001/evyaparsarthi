@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Calculator, Wrench } from "lucide-react";
+import { Breadcrumbs } from "@/components/JsonLd";
 import { Reveal } from "@/components/interactive";
 import { TrackGrid } from "@/components/TrackGrid";
 import { CtaBanner } from "@/components/sections";
@@ -8,8 +9,8 @@ import { PageHero, SectionHeading } from "@/components/ui";
 import { tracks } from "@/lib/learn";
 
 export const metadata: Metadata = {
-  title: "Free Seller Learning Hub",
-  description: "Free step-by-step guides for new online sellers: Amazon, Flipkart, Myntra and Meesho basics, GST for sellers, and ads and growth.",
+  title: "Learn to Sell Online: Free Seller Courses",
+  description: "Free step-by-step lessons for new online sellers in India: Amazon, Flipkart, Myntra and Meesho basics, GST for sellers, and ads and growth.",
 };
 
 const path = [
@@ -21,6 +22,7 @@ const path = [
 export default function LearnPage() {
   return (
     <>
+      <Breadcrumbs trail={[["Learn", "/learn"]]} />
       <PageHero eyebrow="Free learning hub · सीखें" title="Learn to sell online, step by step" sub="Simple guides for new sellers, with Hindi tips along the way. Free, no sign-up. Track your progress as you go." />
 
       <section className="container-x relative z-10 -mt-10">

@@ -3,9 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { LessonList } from "@/components/LessonList";
+import { Breadcrumbs, JsonLd, orgId } from "@/components/JsonLd";
 import { CtaBanner } from "@/components/sections";
 import { PageHero } from "@/components/ui";
 import { trackBySlug, tracks } from "@/lib/learn";
+import { site } from "@/lib/site";
 
 export function generateStaticParams() {
   return tracks.map((t) => ({ slug: t.slug }));
@@ -15,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/learn/[slug]">): 
   const { slug } = await params;
   const t = trackBySlug(slug);
   if (!t) return {};
-  return { title: `${t.title} (Free)`, description: t.intro };
+  return { title: t.seoTitle, description: t.description };
 }
 
 export default async function TrackPage({ params }: PageProps<"/learn/[slug]">) {
@@ -25,6 +27,20 @@ export default async function TrackPage({ params }: PageProps<"/learn/[slug]">) 
   const next = tracks[(tracks.findIndex((x) => x.slug === t.slug) + 1) % tracks.length];
   return (
     <>
+      <Breadcrumbs trail={[["Learn", "/learn"], [t.title, `/learn/${t.slug}`]]} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Course",
+          name: t.title,
+          description: t.description,
+          url: `${site.url}/learn/${t.slug}`,
+          inLanguage: "en-IN",
+          isAccessibleForFree: true,
+          educationalLevel: t.level,
+          provider: { "@id": orgId },
+        }}
+      />
       <PageHero eyebrow={`Free course · ${t.level}`} title={t.title} sub={t.intro} />
       <section className="py-14">
         <div className="container-x max-w-3xl">

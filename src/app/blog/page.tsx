@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/JsonLd";
 import { BlogList } from "@/components/BlogList";
 import { Opportunity } from "@/components/Opportunity";
 import { CtaBanner } from "@/components/sections";
 import { PageHero, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Ecommerce Growth Blog",
-  description: "Guides for Amazon, Flipkart, Myntra and Meesho sellers: registration, listings, ads, returns, GST and account health.",
+  title: "Seller Guides: Amazon, Flipkart, Meesho",
+  description: "Free guides for Indian online sellers: how to sell on Amazon, Flipkart, Myntra and Meesho, list products, run ads, cut returns and handle GST.",
 };
 
 export default function BlogPage() {
   return (
     <>
+      <Breadcrumbs trail={[["Blog", "/blog"]]} />
       <PageHero eyebrow="Blog" title={<>India is shopping online. <span className="text-gradient">Is your business there?</span></>} sub="Real numbers, real seller stories and practical guides for Amazon, Flipkart, Myntra and Meesho.">
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#articles" className="btn btn-accent">Read the guides</a>

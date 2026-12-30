@@ -1,7 +1,7 @@
 "use client";
 
 import { MarketLogo } from "@/components/MarketLogo";
-import { serviceId } from "@/lib/payments";
+import { serviceId, servicePath } from "@/lib/payments";
 import { PayButton } from "./PayButton";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -123,13 +123,12 @@ export function Faq({ items = allFaqs, columns = 2 }: { items?: { q: string; a: 
               {f.q}
               <Plus className={`h-5 w-5 shrink-0 text-brand transition-transform ${isOpen ? "rotate-45" : ""}`} />
             </button>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }}>
-                  <p className="px-5 pb-5 text-[15px] leading-relaxed text-muted">{f.a}</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* closed answers stay in the page so search engines can read them */}
+            <div inert={!isOpen} className={`grid transition-[grid-template-rows] duration-300 ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+              <div className="overflow-hidden">
+                <p className="px-5 pb-5 text-[15px] leading-relaxed text-muted">{f.a}</p>
+              </div>
+            </div>
           </div>
         );
       })}
@@ -304,12 +303,13 @@ export function RegistrationGrid({ items = registrationServices }: { items?: Reg
               {s.popular && <span className="absolute right-4 top-4 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-bold text-accent-dark">Popular</span>}
               <span aria-hidden className={`mt-1 mb-5 grid h-16 w-16 -rotate-8 place-items-center rounded-2xl bg-gradient-to-br text-white ${st.tile}`}><st.icon className="h-8 w-8" /></span>
               <span className={`text-xs font-bold tracking-wider uppercase ${st.ink}`}>{s.category}</span>
-              <h3 className="mt-2 text-lg font-extrabold text-navy">{s.name}</h3>
+              <h3 className="mt-2 text-lg font-extrabold text-navy"><Link href={servicePath(s.name)} className="hover:underline">{s.name}</Link></h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{s.text}</p>
               <p className="mt-4"><span className="sr-only">Our fee </span><span className="text-3xl font-extrabold text-navy">{amount}</span>{extra && <span className="ml-1 text-sm font-bold text-muted">{extra}</span>}</p>
               {s.time && <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-muted"><Clock aria-hidden className="h-4 w-4" />{s.time}</p>}
               <PayButton item={serviceId(s.name)} amount={Number(amount.replace(/[^0-9]/g, ""))} className={`btn mt-5 w-full text-sm text-white ${st.btn}`} />
               <a href={waLink(`Hi, I want ${s.name} (${s.price}). Please share the document list.`)} target="_blank" rel="noopener" className={`mt-3 text-sm font-bold underline underline-offset-4 ${st.ink}`}>Enquire first</a>
+              <Link href={servicePath(s.name)} className="mt-3 text-sm font-bold text-navy underline underline-offset-4" aria-label={`${s.name}: documents, steps and questions`}>Documents and steps</Link>
             </motion.article>
             );
           })}

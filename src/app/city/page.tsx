@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/JsonLd";
 import { CityGrid } from "@/components/CityGrid";
 import { cityPhotos } from "@/lib/cityPhotos";
 import { cities } from "@/lib/content";
@@ -8,8 +9,8 @@ import { PageHero, SectionHeading } from "@/components/ui";
 import { Globe2, Headphones, MessageCircle, Users } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Ecommerce Account Management by City",
-  description: "Amazon, Flipkart, Myntra and Meesho account management for sellers in Jaipur, Delhi, Mumbai, Surat and 36 more Indian cities.",
+  title: "Seller Account Management in 40 Cities",
+  description: "Find Amazon, Flipkart, Myntra and Meesho account management for your city: Delhi, Mumbai, Jaipur, Surat, Bengaluru, Kolkata, Lucknow and 33 more.",
 };
 
 const why = [
@@ -22,6 +23,7 @@ const why = [
 export default function CityIndex() {
   return (
     <>
+      <Breadcrumbs trail={[["Cities", "/city"]]} />
       <PageHero eyebrow="Cities we serve" title="Ecommerce account management services across India" sub="Pick your city to see how we help sellers there on Amazon, Flipkart, Myntra and Meesho." />
       <section className="py-20">
         <div className="container-x">

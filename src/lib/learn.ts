@@ -7,6 +7,8 @@ export type Track = {
   bg: string;
   short: string;
   intro: string;
+  seoTitle: string;
+  description: string;
   lessons: Lesson[];
 };
 
@@ -20,6 +22,8 @@ export const tracks: Track[] = [
     bg: "#fdf0e0",
     short: "From registration to your first sale on Amazon India.",
     intro: "A step-by-step path for new Amazon sellers. Each lesson takes about five minutes to read.",
+    seoTitle: "Free Amazon Seller Course for Beginners",
+    description: "Learn to sell on Amazon India for free: documents, choosing a product, writing a listing, shipping, account health and your first ads, in short lessons.",
     lessons: [
       { title: "What you need before you register", body: "Keep your PAN, GSTIN (needed for most categories), a bank account in the business or owner's name, ID and address proof, and a mobile number and email you can access. Having everything ready makes verification smoother.", tip: "Documents ek folder mein rakhiye. Naam aur address har jagah same hona chahiye." },
       { title: "Choosing a category and product", body: "Some categories need approval and some need extra papers. Choose products you can source reliably, with enough margin after marketplace fees, shipping and returns. Check your category rules in Seller Central before you buy stock." },
@@ -37,6 +41,8 @@ export const tracks: Track[] = [
     bg: "#e4eefe",
     short: "Register, list and start selling on Flipkart.",
     intro: "A beginner path for Flipkart Seller Hub, from onboarding to your first orders.",
+    seoTitle: "Free Flipkart Seller Course for Beginners",
+    description: "Learn to sell on Flipkart for free: Seller Hub onboarding, first listings, pricing with fees, sale events, dispatch, returns and ratings.",
     lessons: [
       { title: "Getting onboarded on Seller Hub", body: "Register with your business details, GSTIN, bank account and pickup address. Complete verification and check which categories you are allowed to sell in. Approvals can take time, so apply early.", tip: "Pickup address sahi daaliye. Galat address se shipping rukti hai." },
       { title: "Creating your first listings", body: "Pick the exact category and fill every required attribute. Good titles, clear photos and correct sizes reduce returns and improve visibility. Upload a few products first, then scale." },
@@ -53,6 +59,8 @@ export const tracks: Track[] = [
     bg: "#fde7f2",
     short: "How brands get ready for Myntra and what to expect.",
     intro: "Myntra mainly works with brands and has its own approval process. This track helps you prepare.",
+    seoTitle: "How to Sell on Myntra: Free Course",
+    description: "Learn how fashion brands get ready for Myntra: brand papers, photos, size charts, catalogue quality and handling returns. Free short lessons.",
     lessons: [
       { title: "Is your brand ready?", body: "Myntra looks at brand quality, design, pricing and consistency. Before applying, make sure you have a clear brand name, a product range with good photos and a steady supply plan. Timelines depend on Myntra's approval." },
       { title: "Documents and brand papers", body: "You will usually need business and GST papers, bank details and brand proof such as a trademark or authorisation where it applies. Keep your documents clear and matching." },
@@ -69,6 +77,8 @@ export const tracks: Track[] = [
     bg: "#f6e8f9",
     short: "Start selling on Meesho and keep your profit safe.",
     intro: "Meesho is price-sensitive, so small cost details matter. This track covers the essentials.",
+    seoTitle: "Free Meesho Supplier Course for Beginners",
+    description: "Learn to sell on Meesho for free: supplier registration, bulk catalogue upload, pricing for profit, shipping weight disputes and cutting returns.",
     lessons: [
       { title: "Registering as a supplier", body: "You will usually register with your GST number, or an Enrolment ID where allowed, plus bank details and a pickup address. Check the current requirements in the supplier panel for your category." },
       { title: "Uploading your catalogue", body: "Upload products in bulk where you can, with clear photos on a plain background and honest descriptions. Variants and sizes should match exactly what you ship." },
@@ -85,6 +95,8 @@ export const tracks: Track[] = [
     bg: "#e8eefa",
     short: "The paperwork online sellers commonly need, in plain words.",
     intro: "A plain-language introduction to the registrations and filings sellers commonly deal with. This is general information, not tax advice.",
+    seoTitle: "GST for Online Sellers: Free Course",
+    description: "Free lessons on GST for online sellers: when you need it, other registrations, filing on time, simple bookkeeping and when to ask a professional.",
     lessons: [
       { title: "Why GST comes up so quickly", body: "Most marketplaces ask for a GST number during registration for many categories. Rules differ by marketplace, category and where you sell, so check what applies to you." },
       { title: "Other registrations you may need", body: "Depending on your business you may need MSME or Udyam registration, an FSSAI licence for food, an import-export code, or a trademark for brand protection. Each solves a different problem." },
@@ -101,6 +113,8 @@ export const tracks: Track[] = [
     bg: "#e1f6ee",
     short: "Spend ad money wisely and read the numbers that matter.",
     intro: "For sellers who have a few sales and want to grow without wasting budget.",
+    seoTitle: "Amazon and Flipkart Ads: Free Course",
+    description: "Free lessons on marketplace ads: ACoS and ROAS in simple words, choosing keywords, daily budgets, fixing the listing first and weekly reports.",
     lessons: [
       { title: "ACoS and ROAS in simple words", body: "ACoS is ad spend divided by ad sales. ROAS is ad sales divided by ad spend. Compare your ACoS with your profit margin. If ads cost more than your margin, you lose money on ad orders. Try our free ACoS calculator." },
       { title: "Choosing keywords", body: "Start with keywords closely related to your product. Add new ones from search term reports and block those that bring clicks but no sales." },

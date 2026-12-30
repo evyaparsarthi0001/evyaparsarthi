@@ -4,11 +4,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Faq, LeadForm, Reveal } from "@/components/interactive";
+import { Breadcrumbs, FaqJsonLd, ServiceJsonLd } from "@/components/JsonLd";
 import { CtaBanner } from "@/components/sections";
 import { PricingSection } from "@/components/Pricing";
 import { PageHero, SectionHeading } from "@/components/ui";
 import { cities, cityPath, expectNote, marketplaceContent, plan90, process6 } from "@/lib/content";
-import { marketplaces } from "@/lib/site";
+import { rupees } from "@/lib/payments";
+import { marketplaces, pricing } from "@/lib/site";
+
+const plans = (name: string) => (name === "Meesho" ? pricing.meesho.options : pricing.package.options);
+const monthly = (name: string) => plans(name)[0].total;
 
 export function generateStaticParams() {
   return marketplaces.map((m) => ({ slug: m.slug }));
@@ -19,8 +24,8 @@ export async function generateMetadata({ params }: PageProps<"/marketplaces/[slu
   const m = marketplaces.find((x) => x.slug === slug);
   if (!m) return {};
   return {
-    title: `${m.name} Account Management Services`,
-    description: `${m.name} seller account management: ${m.short}. Done-for-you by E Vyapar Sarthi.`,
+    title: `${m.name} Account Management Services India`,
+    description: `${m.name} seller account management from ${rupees(monthly(m.name))} a month: ${m.services.length} services including listings, ads, returns and account health. Free audit, all over India.`,
   };
 }
 
@@ -34,6 +39,14 @@ export default async function MarketplacePage({ params }: PageProps<"/marketplac
 
   return (
     <>
+      <Breadcrumbs trail={[["Services", "/services"], [`${m.name} account management`, `/marketplaces/${m.slug}`]]} />
+      <ServiceJsonLd
+        name={`${m.name} account management`}
+        description={m.intro}
+        path={`/marketplaces/${m.slug}`}
+        offers={plans(m.name).map((o) => ({ name: `Growth package, ${o.months} month${o.months > 1 ? "s" : ""}`, price: o.total }))}
+      />
+      <FaqJsonLd items={content.faqs} />
       <PageHero eyebrow={`${m.name} seller services`} title={`${m.name} account management services`} sub={m.intro}>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/contact-us" className="btn btn-accent">Get free {m.name} audit</Link>

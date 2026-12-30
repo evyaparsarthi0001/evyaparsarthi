@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import { ShieldCheck } from "lucide-react";
+import { Breadcrumbs } from "@/components/JsonLd";
 import { CtaBanner } from "@/components/sections";
 import { PageHero } from "@/components/ui";
 import { ToolGrid } from "@/components/ToolGrid";
 import { DonateCard } from "@/components/DonateCard";
 
 export const metadata: Metadata = {
-  title: "Free Seller Tools",
-  description: "Free browser tools for Amazon, Flipkart, Myntra and Meesho sellers: image resizer, image checker, PDF merge and split, and shipping label cropper.",
+  title: "Free Seller Tools: Label Crop, Image, PDF",
+  description: "Free tools for Amazon, Flipkart, Myntra and Meesho sellers: 4×6 shipping label crop, image resizer, image checker, PDF merge and split. No sign-up.",
 };
 
 export default function ToolsPage() {
   return (
     <>
+      <Breadcrumbs trail={[["Seller tools", "/tools"]]} />
       <PageHero eyebrow="Free tools" title="Free tools for online sellers" sub="Resize product photos, check images, and fix PDFs and shipping labels. No sign-up, and your files never leave your device." />
 
       <section className="py-16">

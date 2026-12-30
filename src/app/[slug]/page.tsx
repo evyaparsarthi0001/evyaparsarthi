@@ -6,11 +6,14 @@ import { ArrowRight, CheckCircle2, ClipboardCheck, MapPin, Package, Store } from
 import { Faq, LeadForm, Reveal } from "@/components/interactive";
 import { CityPhoto } from "@/components/CityPhoto";
 import { CoreServices, CtaBanner } from "@/components/sections";
+import { Breadcrumbs, FaqJsonLd, ServiceJsonLd } from "@/components/JsonLd";
 import { SectionHeading } from "@/components/ui";
 import { cityPhotos } from "@/lib/cityPhotos";
+import { cityAdvice } from "@/lib/cityProducts";
 import { cities, cityBySlug, cityFaqs, cityPath, expectNote, plan90, process6 } from "@/lib/content";
 import { marketplaces } from "@/lib/site";
 
+const lower = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 const PREFIX = "account-management-services-in-";
 
 export function generateStaticParams() {
@@ -27,8 +30,8 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
   const c = resolve(slug);
   if (!c) return {};
   return {
-    title: `Ecommerce Account Management in ${c.name}`,
-    description: `Amazon, Flipkart, Myntra and Meesho account management for sellers in ${c.name}, ${c.state}: listings, ads, operations, GST and registrations. Free audit.`,
+    title: { absolute: `Amazon & Flipkart Account Management in ${c.name}` },
+    description: `Seller account management in ${c.name}${c.state === c.name ? "" : `, ${c.state}`} for Amazon, Flipkart, Myntra and Meesho. Tips for selling ${lower(cityAdvice(c.slug)[0].name)}. Free audit.`,
     alternates: { canonical: cityPath(c.slug) },
   };
 }
@@ -62,6 +65,9 @@ export default async function CityPage({ params }: PageProps<"/[slug]">) {
 
   return (
     <>
+      <Breadcrumbs trail={[["Cities", "/city"], [c.name, cityPath(c.slug)]]} />
+      <ServiceJsonLd name={`Seller account management in ${c.name}`} description={`Amazon, Flipkart, Myntra and Meesho account management for sellers in ${c.name}, done online.`} path={cityPath(c.slug)} area={c.name} />
+      <FaqJsonLd items={cityFaqs(c.name)} />
       <section className="relative overflow-clip bg-navy pt-10 pb-24 text-white">
         <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand/40 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 left-10 h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
@@ -147,6 +153,26 @@ export default async function CityPage({ params }: PageProps<"/[slug]">) {
           <div className="lg:sticky lg:top-36 lg:self-start">
             <LeadForm title={`Free seller audit for ${c.name}`} compact />
           </div>
+        </div>
+      </section>
+
+      <section className="bg-gradient-to-b from-white via-brand-soft/50 to-white py-20">
+        <div className="container-x">
+          <SectionHeading eyebrow={`Made in ${c.name}`} title={`Selling ${c.name} products online`} sub={`${c.name} is known for ${c.known}. Here is what works when you sell them on marketplaces.`} />
+          <div className="grid gap-6 lg:grid-cols-2">
+            {cityAdvice(c.slug).map((a, i) => (
+              <article key={a.name} className={`card h-full border-t-4! p-7 ${tones[i].bar}`}>
+                <h3 className={`inline-block rounded-full px-4 py-1.5 text-lg font-extrabold ${tones[i].chip}`}>{a.name}</h3>
+                <dl className="mt-5 space-y-4 text-[15px] leading-relaxed">
+                  <div><dt className="font-extrabold text-navy">Where to sell</dt><dd className="text-muted">{a.where}</dd></div>
+                  <div><dt className="font-extrabold text-navy">Papers you need</dt><dd className="text-muted">{a.papers}</dd></div>
+                  <div><dt className="font-extrabold text-navy">What to put in the listing</dt><dd className="text-muted">{a.listing}</dd></div>
+                  <div><dt className="font-extrabold text-navy">Main cause of returns</dt><dd className="text-muted">{a.returns}</dd></div>
+                </dl>
+              </article>
+            ))}
+          </div>
+          <p className="mt-6 text-center text-sm text-muted">Need the papers first? See <Link href="/business-registration-services" className="font-bold text-brand underline underline-offset-4">GST, FSSAI, trademark and other registrations</Link>.</p>
         </div>
       </section>
 

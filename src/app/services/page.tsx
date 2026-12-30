@@ -1,3 +1,4 @@
+import { Breadcrumbs, FaqJsonLd } from "@/components/JsonLd";
 import { MarketLogo } from "@/components/MarketLogo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -9,8 +10,8 @@ import { PageHero, SectionHeading } from "@/components/ui";
 import { faqs, marketplaces } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Ecommerce Account Management Services",
-  description: "Account management, cataloguing, ads, creatives, brand stores and reporting for Amazon, Flipkart, Myntra and Meesho sellers.",
+  title: "Seller Account Management Services India",
+  description: "Account management for Amazon, Flipkart, Myntra and Meesho sellers in India: listings, ads, orders, returns, creatives and reports. Plans from ₹3,499.",
 };
 
 const groups = [
@@ -65,6 +66,8 @@ const expertise = [
 export default function ServicesPage() {
   return (
     <>
+      <Breadcrumbs trail={[["Services", "/services"]]} />
+      <FaqJsonLd items={faqs.slice(0, 6)} />
       <PageHero
         eyebrow="Our services"
         title="Ecommerce account management services in India"

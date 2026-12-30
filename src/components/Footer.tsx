@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUp, ChevronRight, Mail, MapPin, Phone } from "lucide-react";
+import { servicePath } from "@/lib/payments";
 import { marketplaces, site, waLink } from "@/lib/site";
 import { MarketLogo } from "./MarketLogo";
 import { Logo, WhatsAppIcon } from "./ui";
@@ -101,7 +102,7 @@ export function Footer() {
         </div>
 
         <Column title="Quick links" links={quickLinks} />
-        <Column title="Managed services" links={marketplaces.map((m) => [`/marketplaces/${m.slug}`, `${m.name} account management`])} />
+        <Column title="Managed services" links={[...marketplaces.map((m) => [`/marketplaces/${m.slug}`, `${m.name} account management`]), ...["GST registration", "Trademark registration", "Food licence (FSSAI)"].map((n) => [servicePath(n), n])]} />
         <Column title="Free for sellers" links={freeLinks} />
 
         <div className="self-start rounded-3xl border border-line bg-white p-5 shadow-sm">

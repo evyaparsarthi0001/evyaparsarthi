@@ -3,10 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock } from "lucide-react";
 import { PostCard } from "@/components/BlogList";
+import { Breadcrumbs, JsonLd, orgId } from "@/components/JsonLd";
 import { CtaBanner } from "@/components/sections";
 import { PageHero } from "@/components/ui";
 import { formatDate, postBySlug, posts, readMinutes } from "@/lib/blog";
-import { waLink } from "@/lib/site";
+import { site, waLink } from "@/lib/site";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -16,7 +17,12 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const { slug } = await params;
   const p = postBySlug(slug);
   if (!p) return {};
-  return { title: p.seoTitle ?? p.title, description: p.excerpt, alternates: { canonical: `/blog/${p.slug}` } };
+  return {
+    title: p.seoTitle ?? p.title,
+    description: p.excerpt,
+    alternates: { canonical: `/blog/${p.slug}` },
+    openGraph: { type: "article", title: p.title, description: p.excerpt, url: `/blog/${p.slug}`, siteName: site.name, locale: p.lang ? "hi_IN" : "en_IN", images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: site.name }], publishedTime: p.date, modifiedTime: p.updated ?? p.date },
+  };
 }
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
@@ -25,31 +31,57 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   if (!p) notFound();
   const related = posts.filter((x) => x.slug !== p.slug && x.category === p.category).concat(posts.filter((x) => x.slug !== p.slug && x.category !== p.category)).slice(0, 3);
 
+  const url = `${site.url}/blog/${p.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: p.title,
     description: p.excerpt,
+    image: `${site.url}/opengraph-image.jpg`,
     datePublished: p.date,
-    author: { "@type": "Organization", name: "E Vyapar Sarthi" },
+    dateModified: p.updated ?? p.date,
+    inLanguage: p.lang ?? "en-IN",
+    articleSection: p.category,
+    mainEntityOfPage: url,
+    author: { "@type": "Organization", "@id": orgId, name: site.name, url: site.url },
+    publisher: { "@id": orgId },
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
+      <Breadcrumbs trail={[["Blog", "/blog"], [p.title, `/blog/${p.slug}`]]} />
       <PageHero eyebrow={p.category} title={p.title} sub={p.excerpt}>
-        <p className="mt-5 flex items-center gap-2 text-sm text-blue-200"><Clock className="h-4 w-4" />{readMinutes(p)} min read · {formatDate(p.date)}</p>
+        <p className="mt-5 flex items-center gap-2 text-sm text-blue-200"><Clock className="h-4 w-4" />{readMinutes(p)} min read · {p.updated ? `Updated ${formatDate(p.updated)}` : formatDate(p.date)}</p>
       </PageHero>
 
-      <article className="container-x max-w-3xl py-16">
+      <article lang={p.lang} className={`container-x max-w-3xl py-16 ${p.lang === "hi" ? "font-hindi" : ""}`}>
         <Link href="/blog" className="mb-8 inline-flex items-center gap-1.5 text-sm font-bold text-brand"><ArrowLeft className="h-4 w-4" /> All articles</Link>
         {p.blocks.map((b) => (
           <section key={b.h} className="mb-9">
             <h2 className="mb-3 text-2xl font-extrabold text-navy">{b.h}</h2>
-            {b.p?.map((t) => <p key={t} className="mb-3 text-[17px] leading-relaxed text-muted">{t}</p>)}
-            {b.ul && (
-              <ul className="list-disc space-y-2 pl-6 text-[17px] leading-relaxed text-muted marker:text-brand">
-                {b.ul.map((t) => <li key={t}>{t}</li>)}
+            {/* text and lists show in the order they are written in blog.ts */}
+            {Object.keys(b).map((k) => {
+              if (k === "p") return b.p!.map((t) => <p key={t} className="mb-3 text-[17px] leading-relaxed text-muted">{t}</p>);
+              if (k !== "ol" && k !== "ul") return null;
+              const List = k;
+              return (
+                <List key={k} className={`mb-3 space-y-2 pl-6 text-[17px] leading-relaxed text-muted marker:text-brand ${k === "ol" ? "list-decimal marker:font-bold" : "list-disc"}`}>
+                  {b[k]!.map((t) => <li key={t}>{t}</li>)}
+                </List>
+              );
+            })}
+            {b.links && (
+              <ul className="mt-4 flex flex-col items-start gap-2">
+                {b.links.map((l) => (
+                  <li key={l.href}>
+                    {l.href.startsWith("/") ? (
+                      <Link href={l.href} className="font-bold text-brand underline underline-offset-4">{l.label}</Link>
+                    ) : (
+                      <a href={l.href} target="_blank" rel="noopener" className="font-bold text-brand underline underline-offset-4">{l.label}</a>
+                    )}
+                  </li>
+                ))}
               </ul>
             )}
           </section>

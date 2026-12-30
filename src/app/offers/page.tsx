@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/JsonLd";
 import { MarketLogo } from "@/components/MarketLogo";
 import type { Metadata } from "next";
 import { CheckCircle2 } from "lucide-react";
@@ -7,8 +8,8 @@ import { PageHero, SectionHeading, WhatsAppIcon } from "@/components/ui";
 import { marketplaces, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Launch Offers for New Sellers",
-  description: "Launch support for new sellers on Amazon, Flipkart, Myntra and Meesho, plus GST and registration bundles.",
+  title: "Launch Offers for New Online Sellers",
+  description: "Starting on Amazon, Flipkart, Myntra or Meesho? See launch support for new sellers: account setup, first listings, GST and registration bundles.",
 };
 
 /* EDIT HERE: add your real launch prices or discounts in the `deal` field.
@@ -37,6 +38,7 @@ const faqs = [
 export default function OffersPage() {
   return (
     <>
+      <Breadcrumbs trail={[["Offers", "/offers"]]} />
       <PageHero eyebrow="Launch offers" title="Launch offers for new sellers" sub="Get expert help to open and launch your seller account on Amazon, Flipkart, Myntra or Meesho, and get your GST and registrations sorted too.">
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#claim" className="btn btn-accent">Claim your offer</a>

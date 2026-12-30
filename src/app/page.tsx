@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FaqJsonLd } from "@/components/JsonLd";
 import { MarketLogo } from "@/components/MarketLogo";
 import Link from "next/link";
 import { ArrowRight, BarChart3, CheckCircle2, Compass, Handshake, Search, Target, UserCheck, Users, Download } from "lucide-react";
@@ -35,14 +36,9 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <FaqJsonLd items={faqs} />
       {/* ============ HERO ============ */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#f3f6fb] to-white pt-10 lg:pt-14">
         <div className="blob-a pointer-events-none absolute -right-32 -top-32 h-[520px] w-[520px] rounded-full bg-accent/15 blur-3xl" />
@@ -53,7 +49,7 @@ export default function Home() {
           <Link href="/calculators" className="mx-auto w-full max-w-3xl rounded-full bg-brand-soft px-5 py-2.5 text-center text-sm font-extrabold text-brand shadow-[0_8px_30px_-14px_rgba(10,38,71,0.3)] transition hover:bg-brand hover:text-white">E-commerce platform profit calculator</Link>
         </div>
         <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
-          <Reveal>
+          <div>
             <span className="inline-flex text-sm font-extrabold tracking-widest text-[#e0a100] uppercase">Marketplaces: Amazon · Flipkart · Myntra · Meesho</span>
             <p className="mt-3 font-hindi text-lg font-semibold text-brand">आपके ऑनलाइन व्यापार का सारथी</p>
             <h1 className="mt-2 text-4xl font-extrabold leading-[1.1] tracking-tight text-[#0b1220] sm:text-5xl lg:text-[60px]">
@@ -78,7 +74,7 @@ export default function Home() {
                 <span key={t} className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-success" />{t}</span>
               ))}
             </div>
-          </Reveal>
+          </div>
           <Reveal delay={0.15}>
             <div className="float-y"><HeroDashboard /></div>
           </Reveal>

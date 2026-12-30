@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { Breadcrumbs, FaqJsonLd } from "@/components/JsonLd";
 import { AcosCalculator, ProfitCalculator } from "@/components/Calculators";
 import { Faq } from "@/components/interactive";
 import { CtaBanner } from "@/components/sections";
 import { PageHero, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Free Seller Fee and Profit Calculators",
-  description: "Work out your profit per order on Amazon, Flipkart, Myntra and Meesho, find the right selling price, and check your ACoS and ROAS.",
+  title: { absolute: "Amazon, Flipkart & Meesho Profit Calculator (Free)" },
+  description: "Free profit calculator for Amazon, Flipkart, Myntra and Meesho sellers. Enter price, cost and fees to see profit per order, the right price, ACoS and ROAS.",
 };
 
 const faqs = [
@@ -19,6 +20,8 @@ const faqs = [
 export default function CalculatorsPage() {
   return (
     <>
+      <Breadcrumbs trail={[["Calculators", "/calculators"]]} />
+      <FaqJsonLd items={faqs} />
       <PageHero eyebrow="Free tools" title="Free ecommerce profit and fee calculators" sub="See what you really earn on each order on Amazon, Flipkart, Myntra and Meesho, and the price you need to hit your target margin." />
 
       <section className="py-20">

@@ -5,6 +5,8 @@
 
 export const site = {
   name: "E Vyapar Sarthi",
+  // other ways people write our name
+  otherNames: ["Evyapar Sarthi", "EVyapar Sarthi", "E-Vyapar Sarthi", "evyaparsarthi", "ई व्यापार सारथी"],
   tagline: "आपके ऑनलाइन व्यापार का सारथी",
   url: "https://evyaparsarthi.in", // main domain; evyaparsarthi.com forwards here (next.config.ts)
   // WhatsApp: country code + number, digits only
