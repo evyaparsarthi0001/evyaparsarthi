@@ -59,7 +59,7 @@ const EN = {
 };
 const REG = { "GST registration": "GST रजिस्ट्रेशन", "GST return filing": "GST रिटर्न फाइलिंग", "Income tax return (ITR)": "इनकम टैक्स रिटर्न (ITR)", "Balance sheet preparation": "बैलेंस शीट बनवाना", "MSME / Udyam registration": "MSME / उद्यम रजिस्ट्रेशन", "Partnership firm registration": "पार्टनरशिप फर्म रजिस्ट्रेशन", "Private limited company": "प्राइवेट लिमिटेड कंपनी", "LLP registration": "LLP रजिस्ट्रेशन", "Startup India registration": "स्टार्टअप इंडिया रजिस्ट्रेशन", "Food licence (FSSAI)": "फूड लाइसेंस (FSSAI)", "Trademark registration": "ट्रेडमार्क रजिस्ट्रेशन", "Import export code (IEC)": "इम्पोर्ट एक्सपोर्ट कोड (IEC)", "ISO certification": "ISO सर्टिफिकेट", "Digital signature (DSC)": "डिजिटल सिग्नेचर (DSC)", "Project report": "प्रोजेक्ट रिपोर्ट", "CMA data report": "CMA डेटा रिपोर्ट" };
 const HI = {
-  lang: "hi", file: "brochure-hindi", hello: "नमस्ते, मैंने आपका ब्रोशर देखा।", whats: "WhatsApp करें", hours: "सोम–शनि, सुबह 10 से शाम 5 बजे तक", more: "और देखें", choose: "चुनें",
+  lang: "hi", file: "brochure-hindi", hello: "नमस्ते, मैंने आपका ब्रोशर देखा।", whats: "WhatsApp करें", hours: "सोम–शनि, सुबह 10 से शाम 7:30 बजे तक", more: "और देखें", choose: "चुनें",
   mon: (n) => `${n} ${n === 1 ? "महीना" : "महीने"}`,
   h1: "सामान आपका,<br>मेहनत हमारी।", h1b: "",
   intro: "आपके Amazon, Flipkart, Myntra और Meesho सेलर अकाउंट संभालने के लिए एक ही टीम, हर कदम पर आपके साथ।",

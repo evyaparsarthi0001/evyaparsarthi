@@ -14,7 +14,7 @@ export const site = {
   phoneDisplay: "+91 89869 43353",
   phoneHref: "tel:+918986943353",
   email: "contact@evyaparsarthi.com", // Hostinger mailbox on the .com domain
-  hours: "Mon–Sat, 10 AM – 5 PM IST",
+  hours: "Mon–Sat, 10 AM – 7:30 PM IST",
   address: "4th Floor, J&Sons Residence, Bargain Road, near Ganga Hospital, Bargain Village, Ranchi, Jharkhand 834009",
   legalName: "EVYAPAR SARTHI",
   social: {
@@ -337,7 +337,7 @@ export const faqs = [
 export const stats = [
   { value: "4", label: "Marketplaces, deeply managed" },
   { value: "16", label: "Registration and tax services" },
-  { value: "Mon–Sat", label: "Support, 10 AM – 5 PM" },
+  { value: "Mon–Sat", label: "Support, 10 AM – 7:30 PM" },
   { value: "Pan-India", label: "Online help for sellers everywhere" },
 ];
 

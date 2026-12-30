@@ -66,7 +66,7 @@ const siteJsonLd = {
       telephone: "+918986943353",
       email: site.email,
       address: { "@type": "PostalAddress", streetAddress: "4th Floor, J&Sons Residence, Bargain Road, near Ganga Hospital, Bargain Village", addressLocality: "Ranchi", addressRegion: "Jharkhand", postalCode: "834009", addressCountry: "IN" },
-      openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "17:00" },
+      openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "19:30" },
       founder: [{ "@type": "Person", name: "Shane Waris" }, { "@type": "Person", name: "Mohit Raj" }],
       knowsAbout: ["Amazon seller account management", "Flipkart seller account management", "Myntra seller account management", "Meesho supplier account management", "Marketplace advertising", "Product listing and cataloguing", "GST registration", "Trademark registration"],
       sameAs: [site.social.instagram, site.social.facebook, site.social.whatsappChannel],
